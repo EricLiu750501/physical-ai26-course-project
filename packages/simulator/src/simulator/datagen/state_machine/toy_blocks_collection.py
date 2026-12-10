@@ -46,6 +46,12 @@ _RELEASE_Z_OFFSET = 0.15
 _GRIPPER_DOWN_ROLL_W = math.pi
 _GRIPPER_DOWN_PITCH_W = 0.0
 _GRIPPER_DOWN_YAW_OFFSET_RANGE = (-0.15, 0.15)
+# Per-object override of the random grasp-yaw jitter. The Bridge (arch) slips out of the fingers when the
+# yaw is off by more than ~0.1 rad: with +-0.15 rad, 7 of 11 grasps with |jitter| > 0.1 failed against 1 of
+# 13 within +-0.1 (scripts/datagen/sm_check.py, eval file, 24 episodes).
+_GRIPPER_DOWN_YAW_OFFSET_RANGE_PER_OBJECT: dict[str, tuple[float, float]] = {
+    "green_block": (-0.06, 0.06),
+}
 # Grasp yaw bias (rad) on top of the object's world yaw, before the random
 # jitter. π/2 because the gripper's fingers open along the EE local Y axis,
 # 90° from the detected object +x heading. Per-USD orientation correction
@@ -304,7 +310,8 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             device,
             obj_quat_w.dtype,
             #yaw_offset=_GRASP_YAW_OFFSET,
-            yaw_offset=_GRASP_YAW_OFFSET_PER_OBJECT.get(obj_name, 0.0)
+            yaw_offset=_GRASP_YAW_OFFSET_PER_OBJECT.get(obj_name, 0.0),
+            yaw_jitter_range=_GRIPPER_DOWN_YAW_OFFSET_RANGE_PER_OBJECT.get(obj_name, _GRIPPER_DOWN_YAW_OFFSET_RANGE),
         )
 
         grasp_anchor_w = _retreat_xy_toward(
@@ -503,12 +510,13 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         device: torch.device,
         dtype: torch.dtype,
         yaw_offset: float = 0.0,
+        yaw_jitter_range: tuple[float, float] = _GRIPPER_DOWN_YAW_OFFSET_RANGE,
     ) -> torch.Tensor:
         if self._gripper_down_yaw_w is None or self._gripper_down_yaw_w.shape[0] != num_envs:
             base_yaw = _yaw_from_quat_wxyz(obj_quat_w).to(device=device, dtype=dtype)
             self._gripper_down_yaw_offset_w = torch.empty(num_envs, device=device, dtype=dtype).uniform_(
-                _GRIPPER_DOWN_YAW_OFFSET_RANGE[0],
-                _GRIPPER_DOWN_YAW_OFFSET_RANGE[1],
+                yaw_jitter_range[0],
+                yaw_jitter_range[1],
             )
             self._gripper_down_yaw_w = (
                 base_yaw + yaw_offset + self._gripper_down_yaw_offset_w
