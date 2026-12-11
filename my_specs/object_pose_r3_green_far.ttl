@@ -1,0 +1,52 @@
+# Object Poses axis, round 3: a denser requirement for the bridge (green_block) in the far band.
+#
+# Verify together with the three round 2 specs (they must stay met):
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> \
+#       --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl \
+#              my_specs/object_property.ttl my_specs/object_pose_r3_green_far.ttl
+#
+# ---------------------------------------------------------------------------
+# Our choices (Toy Blocks group), and why
+#
+# Evaluation feedback: the round 2 policy (ACT 100k steps on the 152 round 2
+# episodes, recorded at 6777374) succeeded in 37 of 48 eval-config rollouts
+# (outputs/rollout/20261212-055057.jsonl). All 11 failures began at the bridge:
+# the hand came down about 2 cm off and pushed it away. 9 of the 11 started
+# with the bridge at y > 0.83, where only 6 of 15 rollouts succeeded, against
+# 31 of 33 at y <= 0.83. store.py compare showed every failed run inside the
+# round 2 coverage, so the area was covered but not densely enough for the
+# grasp at the far end of the reach.
+#
+# Area: x 3.40-3.50 (the round 2 area's full width) and y 0.82-0.87, the far
+# half of the round 2 area, covering the failure band 0.826-0.847 with margin.
+#
+# Grid and minimum: 3 x 2 cells (3.3 cm x 2.5 cm) and at least 25 episodes per
+# cell. Round 2 has 11, 7, 9, 11 episodes in the cells at x < 3.467 (fewer
+# because the sampler resamples when the bridge lands within 8 cm of the
+# cylinder) and 20, 21 at x > 3.467. The round 3 recording config samples the
+# bridge only at x 3.40-3.467, y 0.82-0.87, and appends to the round 2 episodes.
+# ---------------------------------------------------------------------------
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+spec:object_pose_axis cp:hasRequirement spec:green_block_far_requirement .
+
+spec:green_block_far_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_far_area ;
+    cp:minEpisodesPerCell 25 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_far_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_far_grid ;
+    cp:areaXMin 3.40 ; cp:areaXMax 3.50 ;
+    cp:areaYMin 0.82 ; cp:areaYMax 0.87 .
+
+spec:green_block_far_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 2 .

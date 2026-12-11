@@ -216,11 +216,14 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
             random_options=[
                 # Resample when two blocks land closer than 8 cm (they would overlap).
                 # Round 2: +-0.05 around the eval centres = the area of my_specs/object_pose.ttl (eval: +-0.03).
+                # Round 3: green only in the far band y 0.82-0.87, where 9 of the 11 round 2 rollout failures
+                # started (my_specs/object_pose_r3_green_far.ttl), and only in its two sparse columns x 3.40-3.467
+                # (round 2 had 7-11 episodes per cell there, 20-21 at x > 3.467); recorded on top of round 2.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
+                            "x": (-0.05, 0.017),
+                            "y": (0.0, 0.05),
                             "z": (0.0, 0.0),
                         },
                         "blue_block": {
