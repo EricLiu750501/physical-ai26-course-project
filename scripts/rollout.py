@@ -159,6 +159,20 @@ parser.add_argument(
 )
 
 
+parser.add_argument(
+    "--trace",
+    action="store_true",
+    help=(
+        "Also write a per-step numeric trace (hand, fingers, object poses, in-box flags) to"
+        " outputs/rollout/<stamp>.trace/, for scripts/analysis/rollout_summary.py to tell where episodes fail."
+    ),
+)
+parser.add_argument(
+    "--trace_every",
+    type=int,
+    default=6,
+    help="With --trace: sample every N env steps (default 6, i.e. 10 Hz at --step_hz 60).",
+)
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
@@ -194,6 +208,7 @@ import simulator.tasks  # noqa: F401
 from simulator.tasks.external import resolve_task
 from simulator import FRANKA_JOINT_NAMES
 from simulator.utils.rollout_log import RolloutLogWriter, asset_pose, file_sha256, start_factors
+from simulator.utils.rollout_trace import RolloutTrace
 
 
 def setup_dual_viewports():
@@ -599,6 +614,13 @@ def main():
     with torch.inference_mode():
         obs_dict, _ = env.reset()
         rollout_log = open_rollout_log(env_cfg, task_id, env)
+        trace = None
+        if args_cli.trace:
+            try:
+                trace = RolloutTrace(env, env_cfg, rollout_log.path, every=args_cli.trace_every)
+                print(f"[rollout] per-step trace: {trace.dir}", flush=True)
+            except Exception as exc:  # noqa: BLE001 - tracing must never stop the rollout
+                print(f"[rollout] WARNING: per-step trace not started: {exc!r}", flush=True)
     print("[rollout] env.reset() returned", flush=True)
 
     def instructions():
@@ -664,11 +686,14 @@ def main():
         # Initial positions and lighting of this round's episodes, right after the reset randomized them.
         with torch.inference_mode():
             round_factors = start_factors(env.scene, env_cfg, range(batch))
+            if trace is not None:
+                trace.start_round(batch)
         language_instruction = instructions()
         policy.reset()
         controller.reset()
         done_mask = torch.zeros(num_envs, dtype=torch.bool, device=env.device)
         success_mask = torch.zeros(num_envs, dtype=torch.bool, device=env.device)
+        round_step = 0
 
         while simulation_app.is_running():
             with torch.inference_mode():
@@ -686,16 +711,23 @@ def main():
                 # A success DoneTerm reports via `terminated`; time out via `truncated`.
                 success_mask |= reset_terminated & newly_done
                 done_mask |= reset_terminated | reset_time_outs
+                round_step += 1
+                if trace is not None:
+                    trace.step(round_step, done_mask, newly_done)
                 if bool(done_mask.all()):
                     break
                 if rate_limiter:
                     rate_limiter.sleep(env)
 
+        statuses = []
         for e in range(batch):
             status = "succeeded" if success_mask[e] else "failed" if done_mask[e] else "aborted"
+            statuses.append(status)
             instruction = language_instruction[e] if isinstance(language_instruction, list) else language_instruction
             rollout_log.write_episode(episodes_done + e, status, round_factors[e], instruction)
         rollout_log.flush()
+        if trace is not None:
+            trace.end_round(episodes_done, statuses)
 
         round_success = int(success_mask[:batch].sum().item())
         success_count += round_success
@@ -718,6 +750,12 @@ def main():
         f" uv run python scripts/store.py compare --store stores/<repo_name> --spec <your spec>.ttl --rollout-log {rollout_log.path}",
         flush=True,
     )
+    if trace is not None and trace.enabled:
+        print(
+            f"[rollout] per-step trace in {trace.dir}; short diagnosis:"
+            f" python scripts/analysis/rollout_summary.py {rollout_log.path}",
+            flush=True,
+        )
 
     env.close()
     simulation_app.close()
