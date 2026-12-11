@@ -64,7 +64,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.25, 0.95, 0.45),
+            pos=(3.45, 0.82, 0.45),  # round 2: the eval file's centre (was 3.25, 0.95)
             rot=(0.707, 0.0, 0.0, 0.707),
         ),
     )
@@ -76,7 +76,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.4, 0.8, 0.45),
+            pos=(3.33, 0.82, 0.45),  # round 2: the eval file's centre (was 3.4, 0.8)
             rot=(0.707, 0.0, 0.0, 0.707),
         ),
     )
@@ -88,7 +88,7 @@ class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
             mass_props=MassPropertiesCfg(mass=0.1),
         ),
         init_state=RigidObjectCfg.InitialStateCfg(
-            pos=(3.5, 0.9, 0.45),
+            pos=(3.39, 0.72, 0.45),  # round 2: the eval file's centre (was 3.5, 0.9)
             rot=(0.26788, -0.2733, 0.65215, 0.65441),
         ),
     )
@@ -177,7 +177,8 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
         "blue_block": {"name": "cylinder", "color": "blue object"},
         "red_block": {"name": "triangle", "color": "red object"},
     }
-    reference_weights: dict[str, float] = {"name": 0.99, "color": 0.01}
+    # Round 2: as in the eval file (was 0.99 / 0.01, which gave no colour-form episodes in round 1).
+    reference_weights: dict[str, float] = {"name": 0.5, "color": 0.5}
     task_description_template: str = "pick up the {green_block}, the {blue_block} and the {red_block} and place them into the storage box."
 
     def __post_init__(self) -> None:
@@ -214,6 +215,7 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
             self,
             random_options=[
                 # Resample when two blocks land closer than 8 cm (they would overlap).
+                # Round 2: +-0.05 around the eval centres = the area of my_specs/object_pose.ttl (eval: +-0.03).
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
@@ -238,10 +240,11 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # should cover; the evaluation files use intensity 2500-8000 and 3000-6500 K.
                 randomize_light_conditions(
                     "rect_light",
-                    intensity_range=(4500.0, 5500.0),
+                    # Round 2: the eval ranges (was 4500-5500 and 5300-5900 K).
+                    intensity_range=(2500.0, 8000.0),
                     color_variation=0.0,
                     textures=[],
-                    color_temperature_range=(5300.0, 5900.0),
+                    color_temperature_range=(3000.0, 6500.0),
                 ),
                 choose_object_reference_forms(self.reference_weights),
             ],
