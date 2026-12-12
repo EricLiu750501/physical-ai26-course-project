@@ -219,10 +219,12 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 3: green only in the far band y 0.82-0.87, where 9 of the 11 round 2 rollout failures
                 # started (my_specs/object_pose_r3_green_far.ttl), and only in its two sparse columns x 3.40-3.467
                 # (round 2 had 7-11 episodes per cell there, 20-21 at x > 3.467); recorded on top of round 2.
+                # Round 3b: top-up after the round 3 verify left four cells of that spec at 20-24 of 25
+                # (~/pai_logs/r3_verify.txt): green only in the right column x 3.467-3.50, y 0.82-0.87.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
-                            "x": (-0.05, 0.017),
+                            "x": (0.017, 0.05),
                             "y": (0.0, 0.05),
                             "z": (0.0, 0.0),
                         },
