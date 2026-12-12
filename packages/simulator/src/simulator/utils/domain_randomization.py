@@ -209,3 +209,54 @@ def randomize_objects_apart(
         mode="reset",
         params={"pose_ranges": pose_ranges, "min_distance": min_distance, "max_retries": max_retries},
     )
+
+
+def reset_robot_after_missed_grasp(
+    env: ManagerBasedEnv,
+    env_ids: torch.Tensor,
+    probability: float,
+    waypoints: list[list[float]],
+    joint_noise: float,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+):
+    """Put the arm of some envs on the way to the box, with the fingers closed on nothing."""
+    robot = env.scene[asset_cfg.name]
+    chosen = env_ids[torch.rand(len(env_ids), device=env.device) < probability]
+    if len(chosen) == 0:
+        return
+    path = torch.tensor(waypoints, device=env.device)
+    where = torch.rand(len(chosen), device=env.device) * (len(path) - 1)
+    low = where.floor().long().clamp(max=len(path) - 2)
+    share = (where - low).unsqueeze(-1)
+    arm = (1.0 - share) * path[low] + share * path[low + 1]
+    arm = arm + math_utils.sample_uniform(-joint_noise, joint_noise, arm.shape, device=env.device)
+
+    joint_pos = robot.data.default_joint_pos[chosen].clone()
+    arm_ids, _ = robot.find_joints([f"panda_joint{i}" for i in range(1, 8)], preserve_order=True)
+    finger_ids, _ = robot.find_joints("panda_finger_joint.*")
+    joint_pos[:, arm_ids] = arm
+    joint_pos[:, finger_ids] = 0.0
+    robot.write_joint_state_to_sim(joint_pos, torch.zeros_like(joint_pos), env_ids=chosen)
+    robot.set_joint_position_target(joint_pos, env_ids=chosen)
+
+
+def start_after_missed_grasp(
+    probability: float, waypoints: list[list[float]], joint_noise: float = 0.03
+) -> EventTerm:
+    """Reset event: start a share of the episodes as if the first grasp had just missed.
+
+    The arm starts on its way from the block to the box with the fingers closed on nothing, while every block
+    is still on the table. The state machine then opens the fingers and goes for the first block, so the demo
+    shows the retry without showing the miss.
+
+    Args:
+        probability: Share of the episodes that start this way; the others keep the default arm pose.
+        waypoints: Arm joint positions (7 each, rad) along the carry path. The start pose is drawn uniformly
+            along the piecewise linear path through them.
+        joint_noise: Uniform noise (rad) added to every arm joint.
+    """
+    return EventTerm(
+        func=reset_robot_after_missed_grasp,
+        mode="reset",
+        params={"probability": probability, "waypoints": waypoints, "joint_noise": joint_noise},
+    )

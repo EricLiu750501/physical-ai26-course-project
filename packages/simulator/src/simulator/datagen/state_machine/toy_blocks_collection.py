@@ -82,8 +82,13 @@ _GRASP_Z_AT_CLOSE_PER_OBJECT: dict[str, float] = {
 }
 # Per-object world-frame xy nudge added to the grasp anchor. Use this when a
 # specific USD's centre-of-mesh is offset from the tag-detected pose.
+# green_block was (-0.005, -0.01), the course default, until round 3. The hand then closed 0.9 cm short of the
+# bridge's centre, at the edge of what still lifts: in 576 first grasps of round 2 and 3 policies, 369 of 370 lifted
+# with the hand less than 0.4 cm short, 22 of 45 at 0.8-1.0 cm, 0 of 20 beyond 1.5 cm, and the policies fall further
+# short the further away the block is. State machine, green x 3.40-3.52, y 0.85-0.90, same seed: 19/24 with the old
+# aim, 24/24 with y = 0.0; 40/40 with this value and the yaw jitter widened to +-0.14 rad.
 _GRASP_XY_OFFSET_PER_OBJECT: dict[str, tuple[float, float]] = {
-    "green_block": (-0.005, -0.01),
+    "green_block": (-0.009, 0.0),
     "blue_block": (-0.04, 0.015),
     "red_block": (0.0, 0.0),
 }
@@ -115,6 +120,12 @@ _FRANKA_REST_JOINT_POS = {
 # Per-object phase durations: hover, approach, grasp, lift, move_above_box, lower, release/retreat
 _PHASE_DURATIONS_PER_OBJECT = (250, 100, 30, 100, 250, 50, 30)
 _PHASES_PER_OBJECT = len(_PHASE_DURATIONS_PER_OBJECT)
+
+# An episode that starts with the fingers closed on nothing (``start_after_missed_grasp``) is a retry after a
+# missed grasp. The fingers stay closed for this many steps (uniform, per env) while the hand already moves back
+# to the first block, so that state fills more than a few frames of the demo. Must end before the approach phase.
+_CLOSED_START_WIDTH = 0.01  # m, both fingers together
+_CLOSED_START_OPEN_STEP_RANGE = (20, 100)
 
 
 def _constant_gripper(num_envs: int, device: torch.device, value: float) -> torch.Tensor:
@@ -201,6 +212,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._initial_ee_pos_w: torch.Tensor | None = None
         self._gripper_down_yaw_w: torch.Tensor | None = None
         self._gripper_down_yaw_offset_w: torch.Tensor | None = None
+        self._open_at_step: torch.Tensor | None = None
         self._current_object_idx: int = 0
         self._event: int = 0
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
@@ -301,6 +313,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
 
         if self._step_count == 0 and self._event == 0:
             self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
+            self._open_at_step = self._sample_open_step(robot)
 
         phase_in_cycle = self._event % _PHASES_PER_OBJECT
 
@@ -330,6 +343,8 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
 
         if phase_in_cycle == 0:
             target_pos_w, gripper_cmd = self._phase_move_above_object(obj_pos_w, num_envs, device)
+            if self._event == 0 and self._open_at_step is not None:
+                gripper_cmd[self._step_count < self._open_at_step] = _GRIPPER_CLOSE
         elif phase_in_cycle == 1:
             target_pos_w, gripper_cmd = self._phase_approach_object(grasp_anchor_w, num_envs, device)
         elif phase_in_cycle == 2:
@@ -362,6 +377,14 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             alpha = min(self._step_count / denom, 1.0)
             target = (1.0 - alpha) * self._initial_ee_pos_w + alpha * target
         return target, _constant_gripper(num_envs, device, _GRIPPER_OPEN)
+
+    def _sample_open_step(self, robot) -> torch.Tensor:
+        """Step at which each env opens its fingers: 0, or later when the episode starts with them closed."""
+        finger_ids, _ = robot.find_joints("panda_finger_joint.*")
+        closed = robot.data.joint_pos[:, finger_ids].sum(dim=-1) < _CLOSED_START_WIDTH
+        low, high = _CLOSED_START_OPEN_STEP_RANGE
+        open_at = torch.randint(low, high + 1, closed.shape, device=closed.device)
+        return torch.where(closed, open_at, torch.zeros_like(open_at))
 
     def _phase_approach_object(self, obj_pos_w, num_envs, device):
         target = obj_pos_w.clone()
@@ -424,6 +447,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._episode_done = False
         self._event = 0
         self._current_object_idx = 0
+        self._open_at_step = None
         self._initial_ee_pos_w = None
         self._gripper_down_yaw_w = None
         self._gripper_down_yaw_offset_w = None
