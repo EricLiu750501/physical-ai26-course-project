@@ -1,0 +1,89 @@
+﻿{
+    "target":  100,
+    "successful":  100,
+    "stage":  "done",
+    "active_batch":  "",
+    "source_datasets":  [
+                            {
+                                "name":  "task3_baseline_seed456_v1",
+                                "successful":  6,
+                                "frames":  14550
+                            },
+                            {
+                                "name":  "task3_baseline100_batch001",
+                                "successful":  6,
+                                "frames":  14550
+                            },
+                            {
+                                "name":  "task3_baseline100_batch002",
+                                "successful":  1,
+                                "frames":  2425,
+                                "seed":  1602,
+                                "attempts":  4
+                            },
+                            {
+                                "name":  "task3_baseline100_batch003",
+                                "successful":  8,
+                                "frames":  19400,
+                                "seed":  1603,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch004",
+                                "successful":  10,
+                                "frames":  24250,
+                                "seed":  1604,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch005",
+                                "successful":  12,
+                                "frames":  29100,
+                                "seed":  1605,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch006",
+                                "successful":  11,
+                                "frames":  26675,
+                                "seed":  1606,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch007",
+                                "successful":  11,
+                                "frames":  26675,
+                                "seed":  1607,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch008",
+                                "successful":  11,
+                                "frames":  26675,
+                                "seed":  1608,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch009",
+                                "successful":  13,
+                                "frames":  31525,
+                                "seed":  1609,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch010",
+                                "successful":  7,
+                                "frames":  16975,
+                                "seed":  1610,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_baseline100_batch011",
+                                "successful":  7,
+                                "frames":  16975,
+                                "seed":  1611,
+                                "attempts":  8
+                            }
+                        ],
+    "updated":  "2026-12-09T17:09:10+08:00"
+}

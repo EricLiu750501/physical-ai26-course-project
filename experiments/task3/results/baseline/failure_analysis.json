@@ -1,0 +1,4239 @@
+{
+ "cases": [
+  {
+   "case": "id_te",
+   "lighting": "original",
+   "damping": "original",
+   "success": "24/50",
+   "blocks_in_box_at_end": {
+    "0": 14,
+    "1": 1,
+    "2": 11,
+    "3": 24
+   },
+   "failure_stage": {
+    "next_block_not_lifted": 12,
+    "never_lifted_any": 14,
+    "success": 24
+   },
+   "objects_lifted_episodes": {
+    "green_block": 35,
+    "blue_block": 36,
+    "red_block": 24
+   },
+   "objects_in_box_episodes": {
+    "green_block": 35,
+    "blue_block": 36,
+    "red_block": 24
+   },
+   "drops_outside_box": 1,
+   "close_events": 159,
+   "close_events_within_2cm": 62,
+   "close_events_lifting_object": 95,
+   "close_xy_cm_median": 3.5,
+   "stall_seconds_median": 0.0,
+   "track_err_l2_median": 0.021538388462257443
+  },
+  {
+   "case": "public_te",
+   "lighting": "original",
+   "damping": "original",
+   "success": "0/50",
+   "blocks_in_box_at_end": {
+    "0": 50,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   },
+   "failure_stage": {
+    "never_lifted_any": 50
+   },
+   "objects_lifted_episodes": {
+    "green_block": 0,
+    "blue_block": 0,
+    "red_block": 0
+   },
+   "objects_in_box_episodes": {
+    "green_block": 0,
+    "blue_block": 0,
+    "red_block": 0
+   },
+   "drops_outside_box": 0,
+   "close_events": 0,
+   "close_events_within_2cm": 0,
+   "close_events_lifting_object": 0,
+   "close_xy_cm_median": null,
+   "stall_seconds_median": 48.5,
+   "track_err_l2_median": 0.0008845987344172843
+  }
+ ],
+ "episodes": {
+  "id_te": [
+   {
+    "episode": 0,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 336,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1026,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 276,
+      "nearest": "green_block",
+      "xy_cm": 1.3,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 978,
+      "nearest": "blue_block",
+      "xy_cm": 3.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.4
+     },
+     {
+      "step": 1686,
+      "nearest": "red_block",
+      "xy_cm": 4.9,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 18.6,
+    "track_err_l2_median": 0.00942800805461707,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 1,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 276,
+      "nearest": "green_block",
+      "xy_cm": 2.0,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 9.9
+     },
+     {
+      "step": 1008,
+      "nearest": "green_block",
+      "xy_cm": 7.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.4
+     },
+     {
+      "step": 2010,
+      "nearest": "green_block",
+      "xy_cm": 8.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.0
+     },
+     {
+      "step": 2820,
+      "nearest": "green_block",
+      "xy_cm": 9.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.0
+     },
+     {
+      "step": 3576,
+      "nearest": "green_block",
+      "xy_cm": 8.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.0
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.019053999963989585,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 2,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1008,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 954,
+      "nearest": "blue_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1680,
+      "nearest": "red_block",
+      "xy_cm": 5.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.5
+     }
+    ],
+    "stall_seconds": 3.5,
+    "track_err_l2_median": 0.019296291048956173,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 3,
+    "status": "succeeded",
+    "end_step": 2335,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1122,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1866,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1068,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1770,
+      "nearest": "red_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02651301517876388,
+    "stage": "success"
+   },
+   {
+    "episode": 4,
+    "status": "succeeded",
+    "end_step": 2259,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 354,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1086,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1842,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 1032,
+      "nearest": "blue_block",
+      "xy_cm": 3.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1752,
+      "nearest": "red_block",
+      "xy_cm": 3.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02670747858338447,
+    "stage": "success"
+   },
+   {
+    "episode": 5,
+    "status": "succeeded",
+    "end_step": 2117,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1068,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1794,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1014,
+      "nearest": "blue_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.8
+     },
+     {
+      "step": 1728,
+      "nearest": "red_block",
+      "xy_cm": 2.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027003123108100033,
+    "stage": "success"
+   },
+   {
+    "episode": 6,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 384,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1158,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 324,
+      "nearest": "green_block",
+      "xy_cm": 0.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1104,
+      "nearest": "blue_block",
+      "xy_cm": 3.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 1806,
+      "nearest": "red_block",
+      "xy_cm": 5.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 5.9,
+    "track_err_l2_median": 0.015388755792318859,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 7,
+    "status": "succeeded",
+    "end_step": 2164,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 378,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1134,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1860,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 0.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.6
+     },
+     {
+      "step": 1080,
+      "nearest": "blue_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.1
+     },
+     {
+      "step": 1800,
+      "nearest": "red_block",
+      "xy_cm": 0.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.026419006336849533,
+    "stage": "success"
+   },
+   {
+    "episode": 8,
+    "status": "succeeded",
+    "end_step": 2096,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1080,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1800,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 288,
+      "nearest": "green_block",
+      "xy_cm": 0.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1026,
+      "nearest": "blue_block",
+      "xy_cm": 3.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1740,
+      "nearest": "red_block",
+      "xy_cm": 0.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02751053476158469,
+    "stage": "success"
+   },
+   {
+    "episode": 9,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.7,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 972,
+      "nearest": "green_block",
+      "xy_cm": 6.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.1
+     },
+     {
+      "step": 1512,
+      "nearest": "green_block",
+      "xy_cm": 10.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 8.2
+     },
+     {
+      "step": 2544,
+      "nearest": "green_block",
+      "xy_cm": 11.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.1
+     },
+     {
+      "step": 2706,
+      "nearest": "green_block",
+      "xy_cm": 4.9,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 8.9
+     },
+     {
+      "step": 3426,
+      "nearest": "green_block",
+      "xy_cm": 10.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 15.9
+     }
+    ],
+    "stall_seconds": 2.6,
+    "track_err_l2_median": 0.018269760516683026,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 10,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 324,
+      "nearest": "green_block",
+      "xy_cm": 1.7,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 1134,
+      "nearest": "green_block",
+      "xy_cm": 9.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 16.1
+     },
+     {
+      "step": 2286,
+      "nearest": "green_block",
+      "xy_cm": 6.9,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.3
+     },
+     {
+      "step": 3270,
+      "nearest": "green_block",
+      "xy_cm": 8.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 15.6
+     }
+    ],
+    "stall_seconds": 0.4,
+    "track_err_l2_median": 0.019391544680336065,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 11,
+    "status": "succeeded",
+    "end_step": 2047,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 378,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1032,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1752,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.3,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 984,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1674,
+      "nearest": "red_block",
+      "xy_cm": 2.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027336392127765854,
+    "stage": "success"
+   },
+   {
+    "episode": 12,
+    "status": "succeeded",
+    "end_step": 2096,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 354,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1026,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1746,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 978,
+      "nearest": "blue_block",
+      "xy_cm": 3.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1668,
+      "nearest": "red_block",
+      "xy_cm": 2.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027537455600014474,
+    "stage": "success"
+   },
+   {
+    "episode": 13,
+    "status": "succeeded",
+    "end_step": 2117,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 354,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1080,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1818,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.3,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1026,
+      "nearest": "blue_block",
+      "xy_cm": 2.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1764,
+      "nearest": "red_block",
+      "xy_cm": 0.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027289756226007496,
+    "stage": "success"
+   },
+   {
+    "episode": 14,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 1,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 792,
+      "drops_outside_box": 1
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 744,
+      "nearest": "blue_block",
+      "xy_cm": 4.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1710,
+      "nearest": "green_block",
+      "xy_cm": 10.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 12.9
+     }
+    ],
+    "stall_seconds": 15.8,
+    "track_err_l2_median": 0.016446947600894737,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 15,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 384,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1074,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1014,
+      "nearest": "blue_block",
+      "xy_cm": 3.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.5
+     },
+     {
+      "step": 1704,
+      "nearest": "red_block",
+      "xy_cm": 5.7,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 5.1,
+    "track_err_l2_median": 0.016748190848808166,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 16,
+    "status": "succeeded",
+    "end_step": 2010,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1008,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1710,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 0.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 954,
+      "nearest": "blue_block",
+      "xy_cm": 3.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1656,
+      "nearest": "red_block",
+      "xy_cm": 1.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027226108651321104,
+    "stage": "success"
+   },
+   {
+    "episode": 17,
+    "status": "succeeded",
+    "end_step": 2132,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1092,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1830,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 1044,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1764,
+      "nearest": "red_block",
+      "xy_cm": 0.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027032455107091933,
+    "stage": "success"
+   },
+   {
+    "episode": 18,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 342,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1062,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 288,
+      "nearest": "green_block",
+      "xy_cm": 0.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.5
+     },
+     {
+      "step": 1014,
+      "nearest": "blue_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.7
+     },
+     {
+      "step": 1710,
+      "nearest": "red_block",
+      "xy_cm": 4.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 11.9,
+    "track_err_l2_median": 0.010765139593909713,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 19,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 372,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1086,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1032,
+      "nearest": "blue_block",
+      "xy_cm": 3.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1734,
+      "nearest": "red_block",
+      "xy_cm": 4.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 11.5,
+    "track_err_l2_median": 0.011703329907707265,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 20,
+    "status": "succeeded",
+    "end_step": 2094,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1080,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1794,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 288,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1026,
+      "nearest": "blue_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1728,
+      "nearest": "red_block",
+      "xy_cm": 0.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02688175745059502,
+    "stage": "success"
+   },
+   {
+    "episode": 21,
+    "status": "succeeded",
+    "end_step": 2027,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 330,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 990,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1716,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 276,
+      "nearest": "green_block",
+      "xy_cm": 1.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 942,
+      "nearest": "blue_block",
+      "xy_cm": 3.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1650,
+      "nearest": "red_block",
+      "xy_cm": 2.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02816116830202499,
+    "stage": "success"
+   },
+   {
+    "episode": 22,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 336,
+      "nearest": "green_block",
+      "xy_cm": 1.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 810,
+      "nearest": "blue_block",
+      "xy_cm": 4.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.1
+     },
+     {
+      "step": 1440,
+      "nearest": "green_block",
+      "xy_cm": 9.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.0
+     },
+     {
+      "step": 2346,
+      "nearest": "green_block",
+      "xy_cm": 9.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.2
+     },
+     {
+      "step": 3414,
+      "nearest": "green_block",
+      "xy_cm": 9.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.5
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.01996067500093903,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 23,
+    "status": "succeeded",
+    "end_step": 2168,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 384,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1032,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1776,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 972,
+      "nearest": "blue_block",
+      "xy_cm": 4.3,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1692,
+      "nearest": "red_block",
+      "xy_cm": 2.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.0269804342743993,
+    "stage": "success"
+   },
+   {
+    "episode": 24,
+    "status": "succeeded",
+    "end_step": 2126,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 378,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1116,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1824,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.3,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1062,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.7
+     },
+     {
+      "step": 1758,
+      "nearest": "red_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.026255545477627085,
+    "stage": "success"
+   },
+   {
+    "episode": 25,
+    "status": "succeeded",
+    "end_step": 2152,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1134,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1842,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1080,
+      "nearest": "blue_block",
+      "xy_cm": 3.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1782,
+      "nearest": "red_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02718524876344243,
+    "stage": "success"
+   },
+   {
+    "episode": 26,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 324,
+      "nearest": "green_block",
+      "xy_cm": 2.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 8.7
+     },
+     {
+      "step": 774,
+      "nearest": "green_block",
+      "xy_cm": 10.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 9.7
+     },
+     {
+      "step": 1086,
+      "nearest": "green_block",
+      "xy_cm": 10.9,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 1986,
+      "nearest": "green_block",
+      "xy_cm": 8.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.5
+     },
+     {
+      "step": 2958,
+      "nearest": "green_block",
+      "xy_cm": 8.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.2
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.01554024849233918,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 27,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.3,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     }
+    ],
+    "stall_seconds": 33.8,
+    "track_err_l2_median": 0.0024375233167648024,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 28,
+    "status": "succeeded",
+    "end_step": 2336,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1086,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1824,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1032,
+      "nearest": "blue_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1728,
+      "nearest": "red_block",
+      "xy_cm": 2.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.025881881578221938,
+    "stage": "success"
+   },
+   {
+    "episode": 29,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     }
+    ],
+    "stall_seconds": 38.7,
+    "track_err_l2_median": 0.0021870159988324972,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 30,
+    "status": "succeeded",
+    "end_step": 2167,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 378,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1152,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1860,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 0.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1098,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1794,
+      "nearest": "red_block",
+      "xy_cm": 0.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.026306450437351334,
+    "stage": "success"
+   },
+   {
+    "episode": 31,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 2292,
+      "nearest": "green_block",
+      "xy_cm": 10.1,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 16.8
+     }
+    ],
+    "stall_seconds": 17.3,
+    "track_err_l2_median": 0.0224896430056414,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 32,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 354,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1056,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 0.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 1002,
+      "nearest": "blue_block",
+      "xy_cm": 3.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.4
+     },
+     {
+      "step": 1698,
+      "nearest": "red_block",
+      "xy_cm": 5.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 5.1,
+    "track_err_l2_median": 0.01670833457490393,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 33,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 348,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1074,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 0.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1026,
+      "nearest": "blue_block",
+      "xy_cm": 3.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1722,
+      "nearest": "red_block",
+      "xy_cm": 5.0,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 17.0,
+    "track_err_l2_median": 0.012761810705955187,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 34,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1080,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1032,
+      "nearest": "blue_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1728,
+      "nearest": "red_block",
+      "xy_cm": 5.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 22.8,
+    "track_err_l2_median": 0.012159510158529431,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 35,
+    "status": "succeeded",
+    "end_step": 2115,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 366,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1086,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1818,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.0
+     },
+     {
+      "step": 1038,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.3
+     },
+     {
+      "step": 1740,
+      "nearest": "red_block",
+      "xy_cm": 2.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.026588188867729703,
+    "stage": "success"
+   },
+   {
+    "episode": 36,
+    "status": "succeeded",
+    "end_step": 2283,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 354,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1194,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1950,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1140,
+      "nearest": "blue_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.1
+     },
+     {
+      "step": 1866,
+      "nearest": "red_block",
+      "xy_cm": 2.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.2,
+    "track_err_l2_median": 0.026527656623064316,
+    "stage": "success"
+   },
+   {
+    "episode": 37,
+    "status": "succeeded",
+    "end_step": 2037,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 342,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1008,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1728,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 288,
+      "nearest": "green_block",
+      "xy_cm": 1.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 960,
+      "nearest": "blue_block",
+      "xy_cm": 3.7,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1662,
+      "nearest": "red_block",
+      "xy_cm": 1.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027287589378219415,
+    "stage": "success"
+   },
+   {
+    "episode": 38,
+    "status": "succeeded",
+    "end_step": 2128,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 384,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1116,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1830,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 318,
+      "nearest": "green_block",
+      "xy_cm": 1.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1062,
+      "nearest": "blue_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1764,
+      "nearest": "red_block",
+      "xy_cm": 0.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.027002142064390618,
+    "stage": "success"
+   },
+   {
+    "episode": 39,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 2394,
+      "nearest": "red_block",
+      "xy_cm": 2.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.2
+     },
+     {
+      "step": 3090,
+      "nearest": "blue_block",
+      "xy_cm": 4.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.1
+     },
+     {
+      "step": 3534,
+      "nearest": "red_block",
+      "xy_cm": 15.9,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 13.8
+     }
+    ],
+    "stall_seconds": 5.2,
+    "track_err_l2_median": 0.01632386296046208,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 40,
+    "status": "succeeded",
+    "end_step": 2159,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1092,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1836,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 0.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.3
+     },
+     {
+      "step": 1038,
+      "nearest": "blue_block",
+      "xy_cm": 4.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.1
+     },
+     {
+      "step": 1752,
+      "nearest": "red_block",
+      "xy_cm": 2.5,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.026226561094111735,
+    "stage": "success"
+   },
+   {
+    "episode": 41,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 360,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1074,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 294,
+      "nearest": "green_block",
+      "xy_cm": 0.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.6
+     },
+     {
+      "step": 1026,
+      "nearest": "blue_block",
+      "xy_cm": 3.8,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1722,
+      "nearest": "red_block",
+      "xy_cm": 5.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.4
+     }
+    ],
+    "stall_seconds": 5.1,
+    "track_err_l2_median": 0.020587133918873485,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 42,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.7,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1458,
+      "nearest": "green_block",
+      "xy_cm": 8.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 15.1
+     },
+     {
+      "step": 3408,
+      "nearest": "green_block",
+      "xy_cm": 8.0,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.2
+     }
+    ],
+    "stall_seconds": 9.8,
+    "track_err_l2_median": 0.017132210738792536,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 43,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 300,
+      "nearest": "green_block",
+      "xy_cm": 1.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 936,
+      "nearest": "red_block",
+      "xy_cm": 11.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.9
+     }
+    ],
+    "stall_seconds": 30.7,
+    "track_err_l2_median": 0.009240963422475282,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 44,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 2,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 390,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1056,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.5
+     },
+     {
+      "step": 1002,
+      "nearest": "blue_block",
+      "xy_cm": 4.1,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1698,
+      "nearest": "red_block",
+      "xy_cm": 5.0,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 27.2,
+    "track_err_l2_median": 0.006254338760171731,
+    "stage": "next_block_not_lifted"
+   },
+   {
+    "episode": 45,
+    "status": "succeeded",
+    "end_step": 2032,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 348,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1020,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1740,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 288,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 972,
+      "nearest": "blue_block",
+      "xy_cm": 3.6,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 9.2
+     },
+     {
+      "step": 1668,
+      "nearest": "red_block",
+      "xy_cm": 1.4,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02682355074216062,
+    "stage": "success"
+   },
+   {
+    "episode": 46,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 318,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 1008,
+      "nearest": "green_block",
+      "xy_cm": 8.6,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 9.6
+     },
+     {
+      "step": 1950,
+      "nearest": "green_block",
+      "xy_cm": 8.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.2
+     },
+     {
+      "step": 2832,
+      "nearest": "green_block",
+      "xy_cm": 8.5,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.1
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.012816840241724834,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 47,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 312,
+      "nearest": "green_block",
+      "xy_cm": 1.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 9.9
+     },
+     {
+      "step": 1038,
+      "nearest": "green_block",
+      "xy_cm": 8.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 12.2
+     },
+     {
+      "step": 1980,
+      "nearest": "green_block",
+      "xy_cm": 9.1,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.6
+     },
+     {
+      "step": 2952,
+      "nearest": "green_block",
+      "xy_cm": 5.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 8.4
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.015733196002834307,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 48,
+    "status": "succeeded",
+    "end_step": 2522,
+    "blocks_in_box_end": 3,
+    "objects": {
+     "green_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 348,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": true,
+      "in_box_end": true,
+      "first_lift_step": 1050,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": true,
+      "in_box_end": false,
+      "first_lift_step": 1836,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 282,
+      "nearest": "green_block",
+      "xy_cm": 1.2,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 996,
+      "nearest": "blue_block",
+      "xy_cm": 3.9,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 10.1
+     },
+     {
+      "step": 1698,
+      "nearest": "red_block",
+      "xy_cm": 4.0,
+      "lifted_after": true,
+      "hand_z_above_obj_cm": 11.3
+     }
+    ],
+    "stall_seconds": 0.0,
+    "track_err_l2_median": 0.02292597707179235,
+    "stage": "success"
+   },
+   {
+    "episode": 49,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [
+     {
+      "step": 306,
+      "nearest": "green_block",
+      "xy_cm": 1.4,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 10.4
+     },
+     {
+      "step": 1380,
+      "nearest": "green_block",
+      "xy_cm": 8.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 15.1
+     },
+     {
+      "step": 1974,
+      "nearest": "green_block",
+      "xy_cm": 13.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 12.4
+     },
+     {
+      "step": 1986,
+      "nearest": "green_block",
+      "xy_cm": 13.8,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 11.9
+     },
+     {
+      "step": 2922,
+      "nearest": "green_block",
+      "xy_cm": 9.1,
+      "lifted_after": false,
+      "hand_z_above_obj_cm": 14.7
+     }
+    ],
+    "stall_seconds": 3.8,
+    "track_err_l2_median": 0.016299540518471264,
+    "stage": "never_lifted_any"
+   }
+  ],
+  "public_te": [
+   {
+    "episode": 0,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.1,
+    "track_err_l2_median": 0.0006488005422223442,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 1,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.9,
+    "track_err_l2_median": 0.0009573262228840527,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 2,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.2,
+    "track_err_l2_median": 0.0007748014828644959,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 3,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 47.8,
+    "track_err_l2_median": 0.0008444163263580932,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 4,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.5,
+    "track_err_l2_median": 0.00074228424945893,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 5,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.3,
+    "track_err_l2_median": 0.0010498249051757304,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 6,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.2,
+    "track_err_l2_median": 0.001238003754260258,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 7,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.8,
+    "track_err_l2_median": 0.0007878414490352381,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 8,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.5,
+    "track_err_l2_median": 0.0006987053965867761,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 9,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.8,
+    "track_err_l2_median": 0.0008178580234969946,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 10,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 47.2,
+    "track_err_l2_median": 0.001213551253591532,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 11,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.7,
+    "track_err_l2_median": 0.0006642610961484778,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 12,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 51.2,
+    "track_err_l2_median": 0.0007532305264390104,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 13,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.2,
+    "track_err_l2_median": 0.0008855626091412701,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 14,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.4,
+    "track_err_l2_median": 0.0008836348596932983,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 15,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.1,
+    "track_err_l2_median": 0.0008289571600698966,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 16,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.5,
+    "track_err_l2_median": 0.0005996168030367411,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 17,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.4,
+    "track_err_l2_median": 0.0008883765614396786,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 18,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.9,
+    "track_err_l2_median": 0.0010743580141641825,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 19,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.5,
+    "track_err_l2_median": 0.0007911246262740595,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 20,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.1,
+    "track_err_l2_median": 0.0008546310706670874,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 21,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.6,
+    "track_err_l2_median": 0.0010648916554014697,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 22,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 30.4,
+    "track_err_l2_median": 0.0021153051226702768,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 23,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.1,
+    "track_err_l2_median": 0.0009081381308612431,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 24,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.4,
+    "track_err_l2_median": 0.0007195711043092863,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 25,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 47.9,
+    "track_err_l2_median": 0.001074327728373332,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 26,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.1,
+    "track_err_l2_median": 0.0008944477153557397,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 27,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.6,
+    "track_err_l2_median": 0.001072203919084848,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 28,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.6,
+    "track_err_l2_median": 0.0006534681606086974,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 29,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.7,
+    "track_err_l2_median": 0.0010009617532795397,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 30,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.5,
+    "track_err_l2_median": 0.0008393927040397824,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 31,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 46.5,
+    "track_err_l2_median": 0.0009956008152706727,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 32,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.6,
+    "track_err_l2_median": 0.0009867227877029322,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 33,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.9,
+    "track_err_l2_median": 0.0008754283932972155,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 34,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.5,
+    "track_err_l2_median": 0.0009376583167940923,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 35,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.4,
+    "track_err_l2_median": 0.0009418115432201252,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 36,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.0,
+    "track_err_l2_median": 0.0007037303431459641,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 37,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.8,
+    "track_err_l2_median": 0.0008762391402873167,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 38,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 47.8,
+    "track_err_l2_median": 0.0010498725102553214,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 39,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.5,
+    "track_err_l2_median": 0.0007404606714777136,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 40,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 50.4,
+    "track_err_l2_median": 0.0006459532468369689,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 41,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.8,
+    "track_err_l2_median": 0.0006551152372628387,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 42,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 49.5,
+    "track_err_l2_median": 0.0009397596005207964,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 43,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.2,
+    "track_err_l2_median": 0.0010303436735299909,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 44,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.5,
+    "track_err_l2_median": 0.0007935226635006187,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 45,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.1,
+    "track_err_l2_median": 0.0009413522777693504,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 46,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 47.4,
+    "track_err_l2_median": 0.0010581783777884573,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 47,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.0,
+    "track_err_l2_median": 0.0012369546788964288,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 48,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 48.2,
+    "track_err_l2_median": 0.0007829823770683722,
+    "stage": "never_lifted_any"
+   },
+   {
+    "episode": 49,
+    "status": "failed",
+    "end_step": 3599,
+    "blocks_in_box_end": 0,
+    "objects": {
+     "green_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "blue_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     },
+     "red_block": {
+      "lifted": false,
+      "in_box_end": false,
+      "first_lift_step": null,
+      "drops_outside_box": 0
+     }
+    },
+    "close_events": [],
+    "stall_seconds": 43.2,
+    "track_err_l2_median": 0.0013180788027223212,
+    "stage": "never_lifted_any"
+   }
+  ]
+ }
+}

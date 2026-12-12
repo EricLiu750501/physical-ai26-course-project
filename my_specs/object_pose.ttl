@@ -1,0 +1,100 @@
+# Task 3 (Toy Blocks Collection) — Object Poses axis (STAR-Gen VB-POSE), factor: object position.
+# Copied from specs/toy_blocks_collection/object_pose.ttl; every TODO filled. Written 2026-12-10,
+# before any dataset was collected for these areas (the areas are not fitted to existing data).
+#
+# Where coverage is wanted (area), per object:
+#   The union of two known start regions, snapped outward to whole cells:
+#     * recording config (toy_blocks_collection_env_cfg.py): each block at its init_state +-0.05 m
+#         green (3.25, 0.95), blue (3.40, 0.80), red (3.50, 0.90)
+#     * public eval (eval/toy_blocks_collection_eval.py): each block at its init_state +-0.03 m
+#         green (3.45, 0.82), blue (3.33, 0.82), red (3.39, 0.72)
+#   The public eval moves green to where blue/red were recorded and red 15-20 cm toward the robot,
+#   so a policy must find blocks by colour across this whole strip. The private leaderboard uses
+#   other, unknown poses; covering the full rectangle between the two regions (not only the two
+#   regions) is meant to give the policy positions in between as well.
+#   All areas lie inside what the scripted collector already reaches (robot base at (3.3, 0.35);
+#   recording positions reach x 3.55, y 1.00) and inside the front camera view.
+#
+# Cell size (grid): about 5 cm. The blocks are 4-6 cm wide; across 5 cm the grasp point moves by a
+#   block width, so each cell is a distinct "place to reach". Smaller cells would multiply the
+#   episodes needed (cells x minimum) beyond the collection budget (about 50 successful
+#   demonstrations per hour on this machine).
+#
+# Minimum per cell: 3. One episode only proves a position exists; 3 gives repeated examples of each
+#   region with different placements of the other two blocks. With uniform random placement over
+#   these areas, about 200-300 successful episodes are needed to fill every cell (green and red
+#   have 24 cells each, 72 episodes if perfectly spread).
+#
+# Units and frame: metres, env-local frame (object_position.<name> columns, init_state.pos).
+# Guide: docs/object_pose.md
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+# --- BEGIN OBJECT ---
+# green_block: recording x 3.20-3.30, y 0.90-1.00; public x 3.42-3.48, y 0.79-0.85.
+# Area x 3.20-3.50 (6 cells of 5.0 cm), y 0.78-1.00 (4 cells of 5.5 cm).
+spec:object_pose_axis cp:hasRequirement spec:green_block_requirement .
+
+spec:green_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_grid ;
+    cp:areaXMin 3.20 ; cp:areaXMax 3.50 ;
+    cp:areaYMin 0.78 ; cp:areaYMax 1.00 .
+
+spec:green_block_grid a cp:CoverageGrid ;
+    cp:numCellW 6 ; cp:numCellH 4 .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+# blue_block: recording x 3.35-3.45, y 0.75-0.85; public x 3.30-3.36, y 0.79-0.85.
+# Area x 3.30-3.45 (3 cells of 5 cm), y 0.75-0.85 (2 cells of 5 cm).
+spec:object_pose_axis cp:hasRequirement spec:blue_block_requirement .
+
+spec:blue_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:blue_block a cp:TaskObject ;
+    cp:name "blue_block" .
+
+spec:blue_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_grid ;
+    cp:areaXMin 3.30 ; cp:areaXMax 3.45 ;
+    cp:areaYMin 0.75 ; cp:areaYMax 0.85 .
+
+spec:blue_block_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 2 .
+# --- END OBJECT ---
+
+# --- BEGIN OBJECT ---
+# red_block: recording x 3.45-3.55, y 0.85-0.95; public x 3.36-3.42, y 0.69-0.75.
+# Area x 3.35-3.55 (4 cells of 5 cm), y 0.67-0.97 (6 cells of 5 cm).
+spec:object_pose_axis cp:hasRequirement spec:red_block_requirement .
+
+spec:red_block_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_area ;
+    cp:minEpisodesPerCell 3 .
+
+spec:red_block a cp:TaskObject ;
+    cp:name "red_block" .
+
+spec:red_block_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_grid ;
+    cp:areaXMin 3.35 ; cp:areaXMax 3.55 ;
+    cp:areaYMin 0.67 ; cp:areaYMax 0.97 .
+
+spec:red_block_grid a cp:CoverageGrid ;
+    cp:numCellW 4 ; cp:numCellH 6 .
+# --- END OBJECT ---

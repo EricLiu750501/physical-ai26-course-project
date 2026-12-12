@@ -1,0 +1,65 @@
+Store   : /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1
+Spec    : object_pose
+Rollout : episodes  (D:\IsaacSim\Task3\evaluation\task3_local_id_eval.py, seed 2417)
+Runs    : 50 finished, 24 succeeded
+
+[blue_block] your area x=3.300..3.450 y=0.750..0.850, cell 0.05 x 0.05, 3x2 cells, >= 3 episodes each
+  covered: 4/4 sampled cells, 50/50 runs (100%)
+  success: 24/50 covered vs 0/0 not covered
+
+[green_block] your area x=3.200..3.500 y=0.780..1.000, cell 0.05 x 0.055, 6x4 cells, >= 3 episodes each
+  covered: 4/4 sampled cells, 50/50 runs (100%)
+  success: 24/50 covered vs 0/0 not covered
+
+[red_block] your area x=3.350..3.550 y=0.670..0.970, cell 0.05 x 0.05, 4x6 cells, >= 3 episodes each
+  covered: 6/6 sampled cells, 50/50 runs (100%)
+  success: 24/50 covered vs 0/0 not covered
+
+In distribution (covered on every axis: object_pose): 50/50 runs (100%)
+  success 24/50 in distribution vs 0/0 outside
+
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1
+Spec    : image_augmentation
+Rollout : episodes  (D:\IsaacSim\Task3\evaluation\task3_local_id_eval.py, seed 2417)
+Runs    : 50 finished, 24 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 3 episodes each
+  covered: 16/50 runs (32%)
+  success: 6/16 covered vs 18/34 not covered
+
+In distribution (covered on every axis: image_augmentation): 16/50 runs (32%)
+  success 6/16 in distribution vs 18/34 outside
+
+Lighting: where to record more episodes:
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 3000..4166.67 K (has 0, needs 3; 7 run(s), 5 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 3000..4166.67 K (has 0, needs 3; 5 run(s), 3 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 4166.67..5333.33 K (has 0, needs 3; 7 run(s), 3 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 5333.33..6500 K (has 0, needs 3; 6 run(s), 2 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 3000..4166.67 K (has 0, needs 3; 1 run(s), 1 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 4166.67..5333.33 K (has 0, needs 3; 3 run(s), 1 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 5333.33..6500 K (has 0, needs 3; 5 run(s), 1 failed)
+
+WARNING   'rect_light': 34 run(s) started with lighting the dataset does not cover (16 failed)  [rect_light/cell/(0, 1), rect_light/cell/(2, 2), rect_light/cell/(0, 0) (+4 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : episodes
+Specs   : object_pose, image_augmentation
+
+In distribution on every axis (object_pose, image_augmentation): 16/50 runs (32%)
+  success 6/16 in distribution vs 18/34 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+Figures written to /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/ (4):
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__blue_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__green_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__red_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/image_augmentation__episodes__rect_light.png

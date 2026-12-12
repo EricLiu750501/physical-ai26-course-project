@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "dataset": "task3_baseline100_v1",
+    "recorded_episodes": 100,
+    "frames": 242500,
+    "run": "task3_act_baseline100_long_v1",
+    "training_steps": 100000,
+    "training_seed": 1000,
+    "model_sha256": "efd524d1c48a9fab76bd333de8d6619be8cd0f8a7607ca4ee46f4c4907de9ad3",
+    "evaluation": [
+      {
+        "success": 24,
+        "group": "id_te",
+        "scene": "id",
+        "episodes": 50,
+        "mode": "te"
+      },
+      {
+        "success": 0,
+        "group": "public_te",
+        "scene": "public",
+        "episodes": 50,
+        "mode": "te"
+      }
+    ],
+    "evaluation_status": "complete",
+    "evaluation_seed": 2417,
+    "parallel_envs": 4
+  },
+  "robust100": {
+    "dataset": "task3_robust100_v1",
+    "recorded_episodes": 100,
+    "frames": 276622,
+    "run": "task3_act_robust100_v1",
+    "training_steps": 100000,
+    "training_seed": 1000,
+    "model_sha256": "c73a9b37b22c0a2754e34f91d08df608298a9064b3ba224490561fd025e13514",
+    "evaluation": [],
+    "evaluation_status": "pending"
+  }
+}

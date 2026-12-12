@@ -1,0 +1,67 @@
+﻿{
+    "target":  100,
+    "layout":  "recording",
+    "successful":  101,
+    "attempts":  120,
+    "stage":  "done",
+    "active_batch":  "",
+    "source_datasets":  [
+                            {
+                                "name":  "task3_robust100_v1_batch001",
+                                "successful":  14,
+                                "frames":  40398,
+                                "seed":  3001,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch002",
+                                "successful":  12,
+                                "frames":  32032,
+                                "seed":  3002,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch003",
+                                "successful":  15,
+                                "frames":  41573,
+                                "seed":  3003,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch004",
+                                "successful":  15,
+                                "frames":  41776,
+                                "seed":  3004,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch005",
+                                "successful":  11,
+                                "frames":  30090,
+                                "seed":  3005,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch006",
+                                "successful":  12,
+                                "frames":  31484,
+                                "seed":  3006,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch007",
+                                "successful":  14,
+                                "frames":  40002,
+                                "seed":  3007,
+                                "attempts":  16
+                            },
+                            {
+                                "name":  "task3_robust100_v1_batch008",
+                                "successful":  8,
+                                "frames":  21988,
+                                "seed":  3008,
+                                "attempts":  8
+                            }
+                        ],
+    "updated":  "2026-12-10T17:44:32+08:00"
+}

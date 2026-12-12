@@ -11,6 +11,10 @@ This repository provides a simulation-based learning framework for robot manipul
 the whole pipeline (setup, recording, verification, training, evaluation, and
 diagnosis) and links to the detailed guides below.
 
+## Task 3 team results
+
+The team’s [experiment summary and rollout screenshots](experiments/task3/README.md) include the ACT baseline, coverage reports and the first feedback-driven dataset. The baseline reached 24/50 on recording-range positions and 0/50 on the public scene. The first refinement has finished training and awaits evaluation.
+
 ## Python environments
 
 Two [uv](https://docs.astral.sh/uv/) environments are kept separate, because
