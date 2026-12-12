@@ -237,12 +237,16 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 4: a new dataset, because rounds 1-3 all aim short of the bridge (see
                 # _GRASP_XY_OFFSET_PER_OBJECT). Green x 3.40-3.52, y 0.77-0.90: the round 2 area plus 2-3 cm on the
                 # far side, so that its far edge is no longer the edge of the data. Blue and red as in round 2.
+                # Round 4b (retry demos, appended): every episode starts as if the first grasp had missed (last option
+                # below). Green covers where missed greens ended up in the round 2 and 3 rollouts (48 misses:
+                # x 3.41-3.52, y 0.85-0.91, turned -8 to +52 deg): x 3.40-3.52, y 0.82-0.91, yaw -10 to +50 deg.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
                             "x": (-0.05, 0.07),
-                            "y": (-0.05, 0.08),
+                            "y": (0.0, 0.09),
                             "z": (0.0, 0.0),
+                            "yaw": (math.radians(-10.0), math.radians(50.0)),
                         },
                         "blue_block": {
                             "x": (-0.05, 0.05),
@@ -269,6 +273,6 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 ),
                 choose_object_reference_forms(self.reference_weights),
                 # Retry demos: share of the episodes that start as if the first grasp had missed.
-                start_after_missed_grasp(probability=0.0, waypoints=CARRY_PATH_JOINTS),
+                start_after_missed_grasp(probability=1.0, waypoints=CARRY_PATH_JOINTS),
             ],
         )
