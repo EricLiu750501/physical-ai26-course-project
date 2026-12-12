@@ -18,6 +18,7 @@ from simulator.utils.domain_randomization import (
     randomize_light_conditions,
     choose_object_reference_forms,
     randomize_objects_apart,
+    start_after_missed_grasp,
 )
 
 from simulator.tasks.template.single_arm_franka_cfg import (
@@ -39,6 +40,17 @@ TABLE_WORLD_POS: tuple[float, float, float] = (3.3, 1.1, 0.183)
 # Cylinder: 0.3849  => turn the mesh from bounding box to convex hull
 # triangle: 0.38157 => turn the mesh from bounding box to convex hull
 # bridge: 0.39425 => turn the mesh from bounding box to convex hull (original make it collider with tilted)
+# Arm joints (rad) on the way from the lifted green block to the box: means over the 265 round 3 demos at steps
+# 480, 520, 560, 600, 700 and 729. Round 4 starts its retry demos on this path (start_after_missed_grasp).
+CARRY_PATH_JOINTS = [
+    [0.008, -0.099, -0.316, -2.349, -0.039, 2.255, 0.149],
+    [0.062, -0.172, -0.232, -2.408, -0.050, 2.229, 0.284],
+    [0.140, -0.194, -0.126, -2.440, -0.032, 2.235, 0.452],
+    [0.218, -0.174, -0.025, -2.412, -0.006, 2.225, 0.613],
+    [0.373, 0.010, 0.158, -2.099, -0.001, 2.094, 0.946],
+    [0.405, 0.072, 0.185, -1.979, -0.014, 2.056, 1.008],
+]
+
 
 @configclass
 class ToyBlocksCollectionSceneCfg(SingleArmFrankaTaskSceneCfg):
@@ -222,11 +234,14 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 3b: top-up after the round 3 verify left four cells of that spec at 20-24 of 25
                 # (~/pai_logs/r3_verify.txt): green only in the right column x 3.467-3.50, y 0.82-0.87.
                 # Round 3c: then green only in the left column x 3.40-3.433, y 0.82-0.87.
+                # Round 4: a new dataset, because rounds 1-3 all aim short of the bridge (see
+                # _GRASP_XY_OFFSET_PER_OBJECT). Green x 3.40-3.52, y 0.77-0.90: the round 2 area plus 2-3 cm on the
+                # far side, so that its far edge is no longer the edge of the data. Blue and red as in round 2.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
-                            "x": (-0.05, -0.017),
-                            "y": (0.0, 0.05),
+                            "x": (-0.05, 0.07),
+                            "y": (-0.05, 0.08),
                             "z": (0.0, 0.0),
                         },
                         "blue_block": {
@@ -253,5 +268,7 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                     color_temperature_range=(3000.0, 6500.0),
                 ),
                 choose_object_reference_forms(self.reference_weights),
+                # Retry demos: share of the episodes that start as if the first grasp had missed.
+                start_after_missed_grasp(probability=0.0, waypoints=CARRY_PATH_JOINTS),
             ],
         )

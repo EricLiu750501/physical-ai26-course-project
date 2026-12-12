@@ -1,0 +1,54 @@
+# Object Poses axis, round 4: the bridge (green_block) over a wider area that reaches past the eval positions.
+#
+# Verify together with the three round 2 specs:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> \
+#       --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl \
+#              my_specs/object_property.ttl my_specs/object_pose_r4_green.ttl
+#
+# ---------------------------------------------------------------------------
+# Our choices (Toy Blocks group), and why
+#
+# Evaluation feedback: on our stress eval (my_eval/toy_blocks_collection_eval_wide.py,
+# blocks +-5 cm) the round 2 policy succeeded in 79 of 96 rollouts and the
+# round 3 policy in 72 of 96 (200k steps each). Almost every failure began with
+# a missed bridge at y > 0.84. Round 3 added episodes there without fixing it,
+# because the demos themselves aim 0.9 cm short of the bridge. Round 4 is a new
+# dataset with a corrected aim (_GRASP_XY_OFFSET_PER_OBJECT in the state machine).
+#
+# Area: x 3.40-3.52, y 0.77-0.90. That is the round 2 area plus 2 cm in x and
+# 3 cm in y on the far side. The policies fall further short the further away
+# the bridge is, so the far edge of the stress eval (3.50, 0.87) should lie
+# inside the data, not on its edge. The near and left sides stay: the cylinder
+# is there. The state machine lifted the bridge 24/24 times at x 3.40-3.52,
+# y 0.85-0.90 with the corrected aim (19/24 with the old one).
+#
+# Grid and minimum: 3 x 3 cells (4.0 cm x 4.3 cm), at least 5 episodes per cell.
+# The near-left cell is the thinnest, because the sampler keeps the blocks 8 cm
+# apart and the cylinder and the triangle start next to it. Simulating the
+# placement: about 150 normal and 72 retry episodes reach 5 per cell in 96 % of
+# datasets, and the far row gets about 27 to 33 per cell.
+# ---------------------------------------------------------------------------
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis .
+
+spec:object_pose_axis cp:hasRequirement spec:green_block_r4_requirement .
+
+spec:green_block_r4_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_r4_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_r4_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_r4_grid ;
+    cp:areaXMin 3.40 ; cp:areaXMax 3.52 ;
+    cp:areaYMin 0.77 ; cp:areaYMax 0.90 .
+
+spec:green_block_r4_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 3 .
