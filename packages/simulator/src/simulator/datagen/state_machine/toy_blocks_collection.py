@@ -42,6 +42,11 @@ _IK_DLS_LAMBDA = 0.01
 _HOVER_Z_OFFSET = 0.3
 _GRASP_Z_OFFSET = 0.02
 _LIFT_Z_OFFSET = 0.4
+# Round 5: each hover target misses the block by a random xy offset (uniform, +-this many metres per axis, per env and
+# per object), which the approach then corrects. Until round 4 every demo moved in a straight line to exactly above the
+# block, so no demo showed a hand that is off and comes back, and the policies never corrected: in the rollouts of six
+# models, 1 cm of sideways hand error at the last look (step 200) was still 1.06-1.24 cm when the green grasp closed.
+_HOVER_XY_JITTER = 0.03
 _RELEASE_Z_OFFSET = 0.15
 _GRIPPER_DOWN_ROLL_W = math.pi
 _GRIPPER_DOWN_PITCH_W = 0.0
@@ -138,6 +143,11 @@ def _clamp_delta(delta: torch.Tensor, max_norm: float = _MAX_CARTESIAN_DELTA) ->
     return delta * scale
 
 
+def _clamp_delta_xy_z(delta: torch.Tensor, max_norm: float = _MAX_CARTESIAN_DELTA) -> torch.Tensor:
+    """Clamp xy and z separately. One clamp along the line would shrink an xy offset only as fast as the height."""
+    return torch.cat([_clamp_delta(delta[:, :2], max_norm), delta[:, 2:].clamp(-max_norm, max_norm)], dim=-1)
+
+
 def _shortest_quat(quat: torch.Tensor) -> torch.Tensor:
     return torch.where(quat[:, 0:1] < 0.0, -quat, quat)
 
@@ -213,6 +223,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._gripper_down_yaw_w: torch.Tensor | None = None
         self._gripper_down_yaw_offset_w: torch.Tensor | None = None
         self._open_at_step: torch.Tensor | None = None
+        self._hover_xy_jitter_w: torch.Tensor | None = None
         self._current_object_idx: int = 0
         self._event: int = 0
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
@@ -363,7 +374,9 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         else:
             target_pos_w, gripper_cmd = self._phase_retreat(drop_pos_w, num_envs, device)
 
-        return self._joint_position_franka_action(env, target_pos_w, target_quat_w, gripper_cmd)
+        return self._joint_position_franka_action(
+            env, target_pos_w, target_quat_w, gripper_cmd, split_xy_z=phase_in_cycle == 1
+        )
 
     # ------------------------------------------------------------------
     # Phase helpers
@@ -372,6 +385,11 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
     def _phase_move_above_object(self, obj_pos_w, num_envs, device):
         target = obj_pos_w.clone()
         target[:, 2] += _HOVER_Z_OFFSET
+        if self._hover_xy_jitter_w is None:
+            self._hover_xy_jitter_w = torch.empty(num_envs, 2, device=device, dtype=target.dtype).uniform_(
+                -_HOVER_XY_JITTER, _HOVER_XY_JITTER
+            )
+        target[:, :2] += self._hover_xy_jitter_w
         if self._initial_ee_pos_w is not None:
             denom = max(self._events_dt[self._event] - 1, 1)
             alpha = min(self._step_count / denom, 1.0)
@@ -441,6 +459,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             self._initial_ee_pos_w = None
             self._gripper_down_yaw_w = None
             self._gripper_down_yaw_offset_w = None
+            self._hover_xy_jitter_w = None
 
     def reset(self) -> None:
         self._step_count = 0
@@ -448,6 +467,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._event = 0
         self._current_object_idx = 0
         self._open_at_step = None
+        self._hover_xy_jitter_w = None
         self._initial_ee_pos_w = None
         self._gripper_down_yaw_w = None
         self._gripper_down_yaw_offset_w = None
@@ -470,6 +490,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         target_pos_w: torch.Tensor,
         target_quat_w: torch.Tensor,
         gripper_cmd: torch.Tensor,
+        split_xy_z: bool = False,
     ) -> torch.Tensor:
         robot = env.scene["robot"]
         root_pos_w = robot.data.root_pos_w
@@ -478,7 +499,8 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
 
         target_pos_root = quat_apply(root_quat_inv, target_pos_w - root_pos_w)
         ee_pos_root = quat_apply(root_quat_inv, self._ee_pos_w(robot) - root_pos_w)
-        delta_pos_root = _clamp_delta(target_pos_root - ee_pos_root)
+        # The robot base is only turned about world z, so z is the same axis in the root frame.
+        delta_pos_root = (_clamp_delta_xy_z if split_xy_z else _clamp_delta)(target_pos_root - ee_pos_root)
 
         delta_quat_w = _shortest_quat(quat_mul(target_quat_w, quat_inv(self._ee_quat_w(robot))))
         delta_rot_w = axis_angle_from_quat(delta_quat_w)

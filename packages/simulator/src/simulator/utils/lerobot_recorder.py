@@ -147,6 +147,10 @@ def _make_recorder_manager_class():
             # leisaac's handler raises NotImplementedError here; the collection scripts read it on resume.
             self._dataset_file_handler.get_num_episodes = lambda: dataset.meta.total_episodes
             self._buffers = EpisodeBuffers(dataset)
+            # leisaac drops the first 5 steps. In them the hand falls from 87 to about 75 cm after the reset, so until
+            # round 4 no demo contained the first picture that a rollout shows the policy. Round 5 records from step 0;
+            # generate.py re-renders after each reset so that this picture shows the new episode.
+            self._skip_frames = 0
 
         def record_post_step(self) -> None:
             """Add one frame per env to that env's episode buffer (after the first ``_skip_frames`` steps)."""

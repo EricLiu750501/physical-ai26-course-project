@@ -282,6 +282,8 @@ def main():
     # Same action space, gravity and gripper settings as scripts/rollout.py.
     env_cfg.use_teleop_device(device)
     env_cfg.seed = args_cli.seed if args_cli.seed is not None else int(time.time())
+    # As in scripts/rollout.py: without it the first camera picture after a reset can still show the last episode.
+    env_cfg.num_rerenders_on_reset = 5
 
     if args_cli.num_demos <= 0:
         raise ValueError("--num_demos must be greater than 0.")

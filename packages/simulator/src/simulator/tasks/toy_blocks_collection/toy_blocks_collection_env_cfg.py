@@ -240,13 +240,15 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 4b (retry demos, appended): every episode starts as if the first grasp had missed (last option
                 # below). Green covers where missed greens ended up in the round 2 and 3 rollouts (48 misses:
                 # x 3.41-3.52, y 0.85-0.91, turned -8 to +52 deg): x 3.40-3.52, y 0.82-0.91, yaw -10 to +50 deg.
+                # Round 5: a new dataset with the block area of round 4. What changes is the demo itself: the hand
+                # hovers up to 3 cm beside each block and corrects on the way down (_HOVER_XY_JITTER in the state
+                # machine), and the recording starts at step 0.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
                             "x": (-0.05, 0.07),
-                            "y": (0.0, 0.09),
+                            "y": (-0.05, 0.08),
                             "z": (0.0, 0.0),
-                            "yaw": (math.radians(-10.0), math.radians(50.0)),
                         },
                         "blue_block": {
                             "x": (-0.05, 0.05),
@@ -273,6 +275,6 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 ),
                 choose_object_reference_forms(self.reference_weights),
                 # Retry demos: share of the episodes that start as if the first grasp had missed.
-                start_after_missed_grasp(probability=1.0, waypoints=CARRY_PATH_JOINTS),
+                start_after_missed_grasp(probability=0.0, waypoints=CARRY_PATH_JOINTS),
             ],
         )
