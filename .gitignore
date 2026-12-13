@@ -42,3 +42,8 @@ stores/*
 # Private external task files
 private_tasks/*
 !private_tasks/.gitkeep
+
+# Shared Slurm cluster (cluster/): logs contain account names and paths; local settings hold tokens
+slurm-*.out
+cluster.local.env
+.cache/
