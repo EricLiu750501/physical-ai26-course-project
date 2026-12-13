@@ -243,21 +243,24 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 5: a new dataset with the block area of round 4. What changes is the demo itself: the hand
                 # hovers up to 3 cm beside each block and corrects on the way down (_HOVER_XY_JITTER in the state
                 # machine), and the recording starts at step 0.
+                # Round 5b (appended to 5a): about 10 cm around the eval centres instead of 5, because the private test
+                # uses other positions (docs/object_pose.md). Green x 3.35-3.55, y 0.73-0.93; blue x 3.24-3.42,
+                # y 0.73-0.92; red x 3.29-3.49, y 0.66-0.82.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
-                            "x": (-0.05, 0.07),
-                            "y": (-0.05, 0.08),
+                            "x": (-0.10, 0.10),
+                            "y": (-0.09, 0.11),
                             "z": (0.0, 0.0),
                         },
                         "blue_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
+                            "x": (-0.09, 0.09),
+                            "y": (-0.09, 0.10),
                             "z": (0.0, 0.0),
                         },
                         "red_block": {
-                            "x": (-0.05, 0.05),
-                            "y": (-0.05, 0.05),
+                            "x": (-0.10, 0.10),
+                            "y": (-0.06, 0.10),
                             "z": (0.0, 0.0),
                         },
                     },
