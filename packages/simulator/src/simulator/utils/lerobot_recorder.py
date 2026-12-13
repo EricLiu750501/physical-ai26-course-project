@@ -176,9 +176,10 @@ def _make_recorder_manager_class():
                 env_ids = list(range(self._env.num_envs))
             if isinstance(env_ids, torch.Tensor):
                 env_ids = env_ids.tolist()
+            saved = self._buffers.save_many([e for e in env_ids if e in self._episodes and self._episodes[e].success])
             for env_id in env_ids:
                 if env_id in self._episodes:
-                    if self._episodes[env_id].success and self._buffers.save(env_id):
+                    if env_id in saved:
                         self._exported_successful_episode_count[env_id] = (
                             self._exported_successful_episode_count.get(env_id, 0) + 1
                         )

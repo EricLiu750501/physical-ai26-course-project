@@ -78,3 +78,46 @@ def test_discard_all_removes_unsaved_images(tmp_path: Path) -> None:
     buffers.discard_all()
     assert not list((root / "images").rglob("*.png"))
     assert buffers.frames(0) == buffers.frames(3) == 0
+
+
+def files(root: Path) -> dict[str, bytes]:
+    return {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_threads_write_the_same_files_as_lerobot_itself(tmp_path: Path) -> None:
+    noise = np.random.default_rng(0).integers(0, 255, size=(3, 12, 64, 64, 3), dtype=np.uint8)
+
+    def noisy(env_id: int, step: int) -> dict:
+        return {**frame(env_id, step, f"task {env_id}"), "observation.images.front": noise[env_id, step]}
+
+    # LeRobot alone, one episode after the other, everything in this thread
+    plain = make_dataset(tmp_path / "plain")
+    for env_id in (0, 2):
+        for step in range(12):
+            plain.add_frame(noisy(env_id, step))
+        plain.save_episode(parallel_encoding=False)
+    plain.finalize()
+
+    # three envs stepping together; env 1 fails
+    dataset = make_dataset(tmp_path / "threads")
+    buffers = EpisodeBuffers(dataset, writer_threads=4, encoders=2)
+    for step in range(12):
+        for env_id in range(3):
+            buffers.add_frame(env_id, noisy(env_id, step))
+    buffers.discard(1)
+    assert buffers.save_many([0, 1, 2]) == {0, 2}
+    dataset.finalize()
+
+    assert files(tmp_path / "threads") == files(tmp_path / "plain")
+
+
+def test_a_frame_that_was_not_written_stops_the_save(tmp_path: Path) -> None:
+    root = tmp_path / "ds"
+    dataset = make_dataset(root)
+    buffers = EpisodeBuffers(dataset)
+    for step in range(3):
+        buffers.add_frame(0, frame(0, step, "t"))
+    dataset._wait_image_writer()
+    next((root / "images").rglob("*.png")).unlink()
+    with pytest.raises(RuntimeError, match="2 of 3 frames"):
+        buffers.save(0)
