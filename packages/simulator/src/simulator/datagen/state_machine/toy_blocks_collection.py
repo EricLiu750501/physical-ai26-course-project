@@ -88,7 +88,9 @@ _GRASP_Z_AT_CLOSE_PER_OBJECT: dict[str, float] = {
 # Per-object world-frame xy nudge added to the grasp anchor. Use this when a
 # specific USD's centre-of-mesh is offset from the tag-detected pose.
 # green_block was (-0.005, -0.01), the course default, until round 3. The hand then closed 0.9 cm short of the
-# bridge's centre, at the edge of what still lifts: in 576 first grasps of round 2 and 3 policies, 369 of 370 lifted
+# bridge's root (the position the simulator reports), at the edge of what still lifts. The root is not the middle: at
+# the start yaw the middle of the mesh lies 0.60 cm to -x and 1.55 cm to +y of it, and the edge that faces the arm is
+# only 0.3 cm in front of it. In 576 first grasps of round 2 and 3 policies, 369 of 370 lifted
 # with the hand less than 0.4 cm short, 22 of 45 at 0.8-1.0 cm, 0 of 20 beyond 1.5 cm, and the policies fall further
 # short the further away the block is. State machine, green x 3.40-3.52, y 0.85-0.90, same seed: 19/24 with the old
 # aim, 24/24 with y = 0.0; 40/40 with this value and the yaw jitter widened to +-0.14 rad.
