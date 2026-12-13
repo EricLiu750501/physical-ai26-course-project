@@ -1,0 +1,80 @@
+# Object Poses axis, round 5b: all three blocks over about 10 cm around the eval centres.
+#
+# Verify together with the specs of the earlier rounds:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> \
+#       --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl my_specs/object_property.ttl \
+#              my_specs/object_pose_r4_green.ttl my_specs/object_pose_r5_area10.ttl
+#
+# ---------------------------------------------------------------------------
+# Our choices (Toy Blocks group), and why
+#
+# Why wider: docs/object_pose.md says that the private test uses other positions
+# than the public eval file. Rounds 2 to 4 covered only about 5 cm around the
+# public centres, and a policy does not reach past the area it was trained on:
+# for 24 unseen demos with the bridge up to 2.8 cm outside the round 2 area, the
+# spread of the hand error of the round 2 policy grew from 0.2-0.3 cm to 1.0-1.4 cm.
+#
+# Area (env frame, metres): green x 3.35-3.55, y 0.73-0.93; blue x 3.24-3.42,
+# y 0.73-0.92; red x 3.29-3.49, y 0.66-0.82. The blocks stay 31-63 cm from the
+# robot base and at least 12 cm from the storage box. The state machine picked
+# all three blocks in 12 of 12 smoke attempts on this area. The stress eval on
+# the same area is my_eval/toy_blocks_collection_eval_area10.py.
+#
+# Grid and minimum: 3 x 3 cells, at least 5 episodes per cell. The sampler keeps
+# the blocks 8 cm apart, which thins the cells between them.
+# ---------------------------------------------------------------------------
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis ;
+    cp:hasRequirement spec:green_block_r5_requirement , spec:blue_block_r5_requirement , spec:red_block_r5_requirement .
+
+spec:green_block_r5_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_r5_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_r5_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_r5_grid ;
+    cp:areaXMin 3.35 ; cp:areaXMax 3.55 ;
+    cp:areaYMin 0.73 ; cp:areaYMax 0.93 .
+
+spec:green_block_r5_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 3 .
+
+spec:blue_block_r5_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_r5_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:blue_block a cp:TaskObject ;
+    cp:name "blue_block" .
+
+spec:blue_block_r5_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_r5_grid ;
+    cp:areaXMin 3.24 ; cp:areaXMax 3.42 ;
+    cp:areaYMin 0.73 ; cp:areaYMax 0.92 .
+
+spec:blue_block_r5_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 3 .
+
+spec:red_block_r5_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_r5_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:red_block a cp:TaskObject ;
+    cp:name "red_block" .
+
+spec:red_block_r5_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_r5_grid ;
+    cp:areaXMin 3.29 ; cp:areaXMax 3.49 ;
+    cp:areaYMin 0.66 ; cp:areaYMax 0.82 .
+
+spec:red_block_r5_grid a cp:CoverageGrid ;
+    cp:numCellW 3 ; cp:numCellH 3 .
