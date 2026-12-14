@@ -66,3 +66,19 @@ training data.
 - Two of the twelve groups of Probe48 and two of the sixteen groups of Edge48 (14 layouts) have new
   positions, because the cylinder and the triangle overlapped at the start. The two files list the old and
   the new positions; every condition of the spec still holds.
+
+## Added later
+
+**2026-12-15, 05:15, before the first rollout of any round 6 model.**
+
+- The data of the second stage also gets retry demos (about 300, at most 20 % of the attempts): every one
+  starts right after a grasp that closed on nothing, of the bridge, the cylinder or the triangle, anywhere on
+  the table (code d7477ee). Reason: in the test that starts after a missed grasp of the bridge
+  (`my_eval/toy_blocks_collection_eval_missed.py`, seed 42, 24 scenes) the round 4 model trained with 75
+  retry demos passes 15, the one without them 0. The limit for this decision, "only with a clear gain", was
+  agreed before that test ran. The first stage (`toy-blocks-r56a`) has no retry demos, so the step from
+  stage one to stage two changes two things: more normal demos, and retry demos.
+- Demos that end outside of the strict limits of the box (spec 5.2) are left out of the training data. So
+  far one: its cylinder rolled into a corner, 0.8 cm too far.
+- Baseline results so far, r5ab at 200k steps: Public 48/48, Area10 47/48, Probe48 45/48, Edge48 15/32
+  (N 15/16, F 0/16; I 16/16), Table 7/48. So **M = 51.7 %**, and a round 6 model needs at least 56.7 %.
