@@ -1,9 +1,10 @@
 # Our third stress-test copy of eval/toy_blocks_collection_eval.py (eval/ stays read-only): the blocks anywhere on the part
 # of the table that the arm can reach.
-# Three changes: every block starts anywhere in x 3.20-3.58 (the cylinder from 3.22), y 0.65-1.00; the blocks keep 12 cm
-# between their reported positions instead of 8 (the centres of the public file are 12 cm apart; closer than that the
-# triangle can land on the cylinder and topple, because their meshes reach 4.6 and 7.2 cm to one side); and the gym id is
-# our own. Light, text forms, the fixed start rotations, the success check and the 60 s limit are those of the eval file.
+# Only two changes: every block starts anywhere in x 3.20-3.58 (the cylinder from 3.22), y 0.65-1.00, and the gym id is our
+# own. Light, text forms, the fixed start rotations, the 8 cm minimum distance, the success check and the 60 s limit are
+# those of the eval file. At 8 cm two meshes can still touch (about 3 % of the layouts: the triangle reaches 4.6 cm to the
+# right of its reported position and the cylinder 7.2 cm to the left): a block that landed on another one lies about
+# 1.6 cm higher in the trace and may have toppled.
 # Why: the private test uses other nominal positions (docs/data_collection.md, docs/rollout.md). Between the two configurations
 # of this task that we know, the recording one and the public eval one, the centre of the bridge moves by 24 cm, the
 # triangle by 21 cm and the cylinder by 7 cm. my_eval/toy_blocks_collection_eval_area10.py only reaches 10 cm.
@@ -229,8 +230,7 @@ class ToyBlocksCollectionEvalEnvCfg(SingleArmFrankaTaskEnvCfg):
             "z": (0.0, 0.0),
         },
                     },
-                    min_distance=0.12,
-                    max_retries=40,
+                    min_distance=0.08,
                 ),
                 randomize_light_conditions(
                     "rect_light",
