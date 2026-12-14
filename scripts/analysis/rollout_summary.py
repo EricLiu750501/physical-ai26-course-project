@@ -197,6 +197,32 @@ def bins3(values: list[float]) -> tuple[float, float]:
     return lo, (hi - lo) / 3 or 1e-9
 
 
+def gains_text(meta: dict) -> str:
+    """The joint damping the rollout ran with. Recordings use 10 on every joint; rollouts did so only since the damping fix."""
+    damping = meta.get("joint_damping")
+    if not damping:
+        return "damping not recorded: from before the course's damping fix (arm 4, gripper 100), superseded"
+    values = sorted({round(v, 3) for v in damping})
+    return "damping " + "/".join(f"{v:g}" for v in values) + ("" if values == [10.0] else "  WARNING: recordings use 10")
+
+
+def paired(d: dict, prev: dict, tol: float = 1e-4) -> str:
+    """Compare episode by episode when both logs started from the same layouts (same seed and eval file)."""
+    old = {r["episode"]: r for r in prev["runs"]}
+    both = [(r, old[r["episode"]]) for r in d["runs"] if r["episode"] in old]
+
+    def layout(r: dict) -> dict:
+        return r["factors"].get("object_position", {})
+
+    same = [(a, b) for a, b in both if layout(a) and layout(a).keys() == layout(b).keys()
+            and all(np.allclose(layout(a)[k][:2], layout(b)[k][:2], atol=tol) for k in layout(a))]
+    if len(same) < len(both) or not both:
+        return f"  layouts differ from prev ({len(same)} of {len(both)} episodes equal): not a paired comparison"
+    c = Counter((a["status"] == "succeeded", b["status"] == "succeeded") for a, b in same)
+    return (f"  same {len(same)} layouts as prev: both ok {c[True, True]}, only this {c[True, False]},"
+            f" only prev {c[False, True]}, neither {c[False, False]}")
+
+
 def summarize(d: dict, prev: dict | None = None) -> list[str]:
     runs, objects = d["runs"], d["objects"]
     traced = [r for r in runs if "blocks" in r]
@@ -204,11 +230,15 @@ def summarize(d: dict, prev: dict | None = None) -> list[str]:
     hdr = d["header"]
     lines = [f"rollout {Path(d['log']).name}  eval_file={Path(hdr.get('eval_file', '?')).name}"
              f"  sha={str(hdr.get('eval_sha256', ''))[:8]}"]
+    if d["meta"]:
+        lines.append(gains_text(d["meta"]))
     line = f"success {rate(ok, n)}"
     if prev is not None:
         pn, pok = len(prev["runs"]), sum(r["status"] == "succeeded" for r in prev["runs"])
         line += f"   prev {rate(pok, pn)} ({Path(prev['log']).name})"
     lines.append(line)
+    if prev is not None:
+        lines.append(paired(d, prev))
     if not traced:
         lines.append("no trace (run rollout.py with --trace for failure stages); layout/lighting splits only")
     else:

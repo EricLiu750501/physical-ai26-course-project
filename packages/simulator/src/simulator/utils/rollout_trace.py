@@ -4,7 +4,9 @@ Opt-in from ``scripts/rollout.py --trace``. Next to the per-episode log ``output
 it writes the directory ``outputs/rollout/<stamp>.trace/``:
 
 * ``meta.json``: tracked objects, the box and its success ranges (box frame), sample period, robot base,
-  and the task text of every reference form (to tell which form an episode's instruction used);
+  the joint gains that PhysX runs with (traces without them are from before the course's damping fix: arm 4,
+  gripper 100 instead of 10), and the task text of every reference form (to tell which form an episode's
+  instruction used);
 * ``ep00000.npz``, ...: one file per finished episode, same index as the log, with the arrays
   ``t`` (T,) s since the reset, ``ee`` (T, 3) hand position, ``width`` (T,) finger opening (m),
   ``obj_pos`` (T, K, 3), ``obj_quat`` (T, K, 4) (w, x, y, z), ``in_box`` (T, K) the task's own
@@ -76,6 +78,9 @@ class RolloutTrace:
             "step_dt": self.dt,
             "every": self.every,
             "ee_body": EE_BODY_NAME,
+            "joint_names": list(self.robot.joint_names),
+            "joint_damping": self.robot.root_physx_view.get_dof_dampings()[0].tolist(),
+            "joint_stiffness": self.robot.root_physx_view.get_dof_stiffnesses()[0].tolist(),
             "reference_texts": forms,
         }
         (self.dir / "meta.json").write_text(json.dumps(meta, indent=1))

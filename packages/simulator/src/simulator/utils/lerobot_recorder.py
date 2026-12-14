@@ -149,7 +149,7 @@ def _make_recorder_manager_class():
             self._buffers = EpisodeBuffers(dataset)
             # leisaac drops the first 5 steps. In them the hand falls from 87 to about 75 cm after the reset, so until
             # round 4 no demo contained the first picture that a rollout shows the policy. Round 5 records from step 0;
-            # generate.py re-renders after each reset so that this picture shows the new episode.
+            # use_joint_position_actions() re-renders after each reset so that this picture shows the new episode.
             self._skip_frames = 0
 
         def record_post_step(self) -> None:

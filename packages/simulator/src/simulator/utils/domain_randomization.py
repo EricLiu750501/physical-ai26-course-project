@@ -326,17 +326,34 @@ def reset_robot_after_missed_grasp(
     joint_noise: float,
     asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
 ):
-    """Put the arm of some envs on the way to the box, with the fingers closed on nothing."""
+    """Put the arm of some envs on the way to the box, with the fingers closed on nothing.
+
+    Recordings draw from the global torch state. A rollout draws from the seed and the counted episode id, like the
+    other reset events: every policy starts episode k in the same pose, and an auto-reset puts the same pose back.
+    """
     robot = env.scene[asset_cfg.name]
-    chosen = env_ids[torch.rand(len(env_ids), device=env.device) < probability]
-    if len(chosen) == 0:
-        return
     path = torch.tensor(waypoints, device=env.device)
-    where = torch.rand(len(chosen), device=env.device) * (len(path) - 1)
+    if getattr(env, "_rollout_episode_ids", None) is None:
+        chosen = env_ids[torch.rand(len(env_ids), device=env.device) < probability]
+        if len(chosen) == 0:
+            return
+        where = torch.rand(len(chosen), device=env.device)
+        noise = math_utils.sample_uniform(-joint_noise, joint_noise, (len(chosen), path.shape[1]), device=env.device)
+    else:
+        picked = []
+        for env_id in env_ids.tolist():
+            rng = _episode_rng(env, f"missed_grasp:{asset_cfg.name}", _rollout_episode_id(env, env_id))
+            if rng.random() < probability:
+                picked.append((env_id, rng.random(), [rng.uniform(-joint_noise, joint_noise) for _ in path[0]]))
+        if not picked:
+            return
+        chosen = torch.tensor([row[0] for row in picked], dtype=env_ids.dtype, device=env.device)
+        where = torch.tensor([row[1] for row in picked], device=env.device)
+        noise = torch.tensor([row[2] for row in picked], device=env.device)
+    where = where * (len(path) - 1)
     low = where.floor().long().clamp(max=len(path) - 2)
     share = (where - low).unsqueeze(-1)
-    arm = (1.0 - share) * path[low] + share * path[low + 1]
-    arm = arm + math_utils.sample_uniform(-joint_noise, joint_noise, arm.shape, device=env.device)
+    arm = (1.0 - share) * path[low] + share * path[low + 1] + noise
 
     joint_pos = robot.data.default_joint_pos[chosen].clone()
     arm_ids, _ = robot.find_joints([f"panda_joint{i}" for i in range(1, 8)], preserve_order=True)
