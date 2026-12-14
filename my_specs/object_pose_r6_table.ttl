@@ -1,0 +1,85 @@
+# Object Poses axis, round 6: every block anywhere on the part of the table the arm can reach.
+#
+# Verify together with the specs of the earlier rounds:
+#
+#   uv run python scripts/store.py verify --store stores/<repo_name> \
+#       --spec my_specs/object_pose.ttl my_specs/image_augmentation.ttl my_specs/object_property.ttl \
+#              my_specs/object_pose_r4_green.ttl my_specs/object_pose_r5_area10.ttl my_specs/object_pose_r6_table.ttl
+#
+# ---------------------------------------------------------------------------
+# Our choices (Toy Blocks group), and why
+#
+# Why wider again: the private test uses other nominal positions than the public
+# eval file (docs/rollout.md section 1). How far can they move? Between the two
+# configurations of this task that the course has published, the recording one and
+# the public eval one, the centre of the bridge moves by 24 cm, of the triangle by
+# 21 cm and of the cylinder by 7 cm. Round 5b covers 10 cm around the public
+# centres, and our policies do not reach past the area they were trained on: the
+# round 5 policy (5a + 5b, 200k steps) passes 47 of 48 tests within 10 cm, but 7 of
+# 48 with the blocks anywhere in the area below. There it lifted the bridge in 9 of 9
+# tests that started inside the round 5b area and in 13 of 39 that started outside.
+#
+# Area (env frame, metres): every block x 3.20-3.58 (the cylinder from 3.22,
+# because it reaches 7 cm to the left of its reported position), y 0.65-1.00. This
+# holds every start position of both published configurations. To the left is the
+# storage box, and beyond it the arm reaches its limit (0.71 m from the base in the
+# far corners). The stress eval on the same area is
+# my_eval/toy_blocks_collection_eval_table.py.
+#
+# Grid and minimum: cells as large as those of round 5 (about 6.3 x 7 cm, so 6 x 5
+# per block) and the same minimum of 5 episodes per cell.
+# ---------------------------------------------------------------------------
+
+@prefix cp:   <http://taica.course/cp/ontology#> .
+@prefix spec: <http://taica.course/cp/spec/mine#> .
+
+spec:object_pose_axis a cp:ObjectPoseAxis ;
+    cp:hasRequirement spec:green_block_r6_requirement , spec:blue_block_r6_requirement , spec:red_block_r6_requirement .
+
+spec:green_block_r6_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:green_block ;
+    cp:hasAreaConfiguration spec:green_block_r6_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:green_block a cp:TaskObject ;
+    cp:name "green_block" .
+
+spec:green_block_r6_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:green_block_r6_grid ;
+    cp:areaXMin 3.20 ; cp:areaXMax 3.58 ;
+    cp:areaYMin 0.65 ; cp:areaYMax 1.00 .
+
+spec:green_block_r6_grid a cp:CoverageGrid ;
+    cp:numCellW 6 ; cp:numCellH 5 .
+
+spec:blue_block_r6_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:blue_block ;
+    cp:hasAreaConfiguration spec:blue_block_r6_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:blue_block a cp:TaskObject ;
+    cp:name "blue_block" .
+
+spec:blue_block_r6_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:blue_block_r6_grid ;
+    cp:areaXMin 3.22 ; cp:areaXMax 3.58 ;
+    cp:areaYMin 0.65 ; cp:areaYMax 1.00 .
+
+spec:blue_block_r6_grid a cp:CoverageGrid ;
+    cp:numCellW 6 ; cp:numCellH 5 .
+
+spec:red_block_r6_requirement a cp:ObjectPositionRequirement ;
+    cp:hasTaskObject spec:red_block ;
+    cp:hasAreaConfiguration spec:red_block_r6_area ;
+    cp:minEpisodesPerCell 5 .
+
+spec:red_block a cp:TaskObject ;
+    cp:name "red_block" .
+
+spec:red_block_r6_area a cp:AreaConfiguration ;
+    cp:hasCoverageGrid spec:red_block_r6_grid ;
+    cp:areaXMin 3.20 ; cp:areaXMax 3.58 ;
+    cp:areaYMin 0.65 ; cp:areaYMax 1.00 .
+
+spec:red_block_r6_grid a cp:CoverageGrid ;
+    cp:numCellW 6 ; cp:numCellH 5 .

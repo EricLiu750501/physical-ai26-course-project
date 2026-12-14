@@ -246,21 +246,26 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                 # Round 5b (appended to 5a): about 10 cm around the eval centres instead of 5, because the private test
                 # uses other positions (docs/object_pose.md). Green x 3.35-3.55, y 0.73-0.93; blue x 3.24-3.42,
                 # y 0.73-0.92; red x 3.29-3.49, y 0.66-0.82.
+                # Round 6 (new dataset, trained together with 5a and 5b): every block anywhere on the part of the table
+                # the arm can reach. The private test uses other nominal positions (docs/rollout.md), and between the
+                # course's recording and eval configurations the bridge moved by 24 cm and the triangle by 21 cm, so 10 cm
+                # may not be enough. All blocks x 3.20-3.58 (cylinder from 3.22), y 0.65-1.00, the area of
+                # my_eval/toy_blocks_collection_eval_table.py and my_specs/object_pose_r6_table.ttl.
                 randomize_objects_apart(
                     pose_ranges={
                         "green_block": {
-                            "x": (-0.10, 0.10),
-                            "y": (-0.09, 0.11),
+                            "x": (-0.25, 0.13),
+                            "y": (-0.17, 0.18),
                             "z": (0.0, 0.0),
                         },
                         "blue_block": {
-                            "x": (-0.09, 0.09),
-                            "y": (-0.09, 0.10),
+                            "x": (-0.11, 0.25),
+                            "y": (-0.17, 0.18),
                             "z": (0.0, 0.0),
                         },
                         "red_block": {
-                            "x": (-0.10, 0.10),
-                            "y": (-0.06, 0.10),
+                            "x": (-0.19, 0.19),
+                            "y": (-0.07, 0.28),
                             "z": (0.0, 0.0),
                         },
                     },
