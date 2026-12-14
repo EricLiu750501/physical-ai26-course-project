@@ -1,4 +1,5 @@
 import math
+from pathlib import Path
 
 import isaaclab.sim as sim_utils
 import torch
@@ -18,7 +19,7 @@ from simulator.utils.domain_randomization import (
     randomize_light_conditions,
     choose_object_reference_forms,
     randomize_objects_apart,
-    start_after_missed_grasp,
+    start_from_missed_grasp_states,
 )
 
 from simulator.tasks.template.single_arm_franka_cfg import (
@@ -50,6 +51,9 @@ CARRY_PATH_JOINTS = [
     [0.373, 0.010, 0.158, -2.099, -0.001, 2.094, 0.946],
     [0.405, 0.072, 0.185, -1.979, -0.014, 2.056, 1.008],
 ]
+
+# Start states for retry demos, one list per missed block (start_from_missed_grasp_states).
+RETRY_STATES_FILE = str(Path(__file__).with_name("retry_states.json"))
 
 
 @configclass
@@ -282,7 +286,9 @@ class ToyBlocksCollectionEnvCfg(SingleArmFrankaTaskEnvCfg):
                     color_temperature_range=(3000.0, 6500.0),
                 ),
                 choose_object_reference_forms(self.reference_weights),
-                # Retry demos: share of the episodes that start as if the first grasp had missed.
-                start_after_missed_grasp(probability=0.0, waypoints=CARRY_PATH_JOINTS),
+                # Round 6b (retry demos, appended): every episode starts right after a grasp that closed on nothing, of
+                # any of the three blocks, with the earlier ones in the box already. The states are put together from
+                # recorded demos and rollouts (scripts/datagen/make_retry_states.py). They replace the block positions above.
+                start_from_missed_grasp_states(RETRY_STATES_FILE),
             ],
         )

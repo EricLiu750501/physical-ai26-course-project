@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import functools
 import hashlib
+import json
 import random
 from typing import TYPE_CHECKING
 
@@ -383,4 +385,71 @@ def start_after_missed_grasp(
         func=reset_robot_after_missed_grasp,
         mode="reset",
         params={"probability": probability, "waypoints": waypoints, "joint_noise": joint_noise},
+    )
+
+
+@functools.lru_cache(maxsize=4)
+def _load_missed_grasp_states(path: str) -> dict:
+    with open(path) as file:
+        return json.load(file)
+
+
+def reset_to_missed_grasp_state(
+    env: ManagerBasedEnv,
+    env_ids: torch.Tensor,
+    states_file: str,
+    joint_noise: float,
+    asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
+):
+    """Put the arm and the blocks in the middle of an episode, right after a grasp that closed on nothing.
+
+    A recording gives all envs of one reset a state with the same missed block, because the state machine moves all
+    envs through its phases together. In a rollout every counted episode draws its own block and state from the seed,
+    like the other reset events, and an auto-reset puts the same state back.
+    """
+    data = _load_missed_grasp_states(states_file)
+    states, device = data["states"], env.device
+    robot = env.scene[asset_cfg.name]
+    joint_ids, _ = robot.find_joints(data["joints"], preserve_order=True)
+    arm = torch.tensor([[float("finger" not in name) for name in data["joints"]]], device=device)
+
+    if getattr(env, "_rollout_episode_ids", None) is None:
+        same_block = states[int(torch.randint(len(states), (1,)))]
+        rows = [same_block[int(torch.randint(len(same_block), (1,)))] for _ in range(len(env_ids))]
+        noise = math_utils.sample_uniform(-joint_noise, joint_noise, (len(env_ids), len(joint_ids)), device=device)
+    else:
+        rows, noise = [], []
+        for env_id in env_ids.tolist():
+            rng = _episode_rng(env, "missed_grasp_state", _rollout_episode_id(env, env_id))
+            rows.append(rng.choice(rng.choice(states)))
+            noise.append([rng.uniform(-joint_noise, joint_noise) for _ in joint_ids])
+        noise = torch.tensor(noise, device=device)
+
+    joint_pos = robot.data.default_joint_pos[env_ids].clone()
+    joint_pos[:, joint_ids] = torch.tensor([row["joint_pos"] for row in rows], device=device) + noise * arm
+    robot.write_joint_state_to_sim(joint_pos, torch.zeros_like(joint_pos), env_ids=env_ids)
+    robot.set_joint_position_target(joint_pos, env_ids=env_ids)
+    for index, name in enumerate(data["blocks"]):
+        pose = torch.tensor([row["block_pose"][index] for row in rows], device=device)
+        pose[:, :3] += env.scene.env_origins[env_ids]
+        env.scene[name].write_root_pose_to_sim(pose, env_ids=env_ids)
+        env.scene[name].write_root_velocity_to_sim(torch.zeros(len(env_ids), 6, device=device), env_ids=env_ids)
+
+
+def start_from_missed_grasp_states(states_file: str, joint_noise: float = 0.03) -> EventTerm:
+    """Reset event: start every episode as if a grasp had just missed, for any of the blocks.
+
+    Unlike ``start_after_missed_grasp`` it also covers the second and third block, with the earlier blocks already in
+    the box. It overrides the block poses, so list it after the option that places the blocks. The state machine
+    starts with the first block that is not in the box yet.
+
+    Args:
+        states_file: JSON file written by ``scripts/datagen/make_retry_states.py``. ``states`` holds one list per
+            missed block. A state has the joint positions and the pose of every block in the env frame.
+        joint_noise: Uniform noise (rad) added to every arm joint.
+    """
+    return EventTerm(
+        func=reset_to_missed_grasp_state,
+        mode="reset",
+        params={"states_file": states_file, "joint_noise": joint_noise},
     )

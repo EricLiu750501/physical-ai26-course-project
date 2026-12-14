@@ -228,6 +228,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._hover_xy_jitter_w: torch.Tensor | None = None
         self._current_object_idx: int = 0
         self._event: int = 0
+        self._first_event: int | None = None
         self._events_dt: list[int] = list(_PHASE_DURATIONS_PER_OBJECT) * len(_OBJECT_NAMES)
 
     # ------------------------------------------------------------------
@@ -279,6 +280,23 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
             done = torch.logical_and(done, obj_pos[:, 2] > storage_pos[:, 2] + _SUCCESS_Z_RANGE[0])
         return done
 
+    def _skip_blocks_in_box(self, env) -> None:
+        """Start the episode with the first block that some env still has outside the box.
+
+        Normal episodes start with every block on the table, so they start with the first one. Retry demos can start
+        in the middle of the task (``start_from_missed_grasp_states``).
+        """
+        box = env.scene[_STORAGE_BOX_NAME].data.root_pos_w
+        limits = torch.tensor([_SUCCESS_X_RANGE, _SUCCESS_Y_RANGE, _SUCCESS_Z_RANGE], device=box.device)
+        first = 0
+        while first < len(_OBJECT_NAMES) - 1:
+            offset = env.scene[_OBJECT_NAMES[first]].data.root_pos_w - box
+            if not bool(((offset > limits[:, 0]) & (offset < limits[:, 1])).all()):
+                break
+            first += 1
+        self._current_object_idx = first
+        self._event = self._first_event = first * _PHASES_PER_OBJECT
+
     def check_success(self, env) -> bool:
         """True when every env completed the task."""
         return bool(self.success_mask(env).all().item())
@@ -317,13 +335,15 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         device = env.device
         num_envs = env.num_envs
 
+        if self._first_event is None:
+            self._skip_blocks_in_box(env)
         obj_name = _OBJECT_NAMES[self._current_object_idx]
         obj_pos_w = env.scene[obj_name].data.root_pos_w.clone()
         obj_quat_w = env.scene[obj_name].data.root_quat_w.clone()
         box_pos_w = env.scene[_STORAGE_BOX_NAME].data.root_pos_w.clone()
         robot_root_pos_w = robot.data.root_pos_w.clone()
 
-        if self._step_count == 0 and self._event == 0:
+        if self._step_count == 0 and self._event == self._first_event:
             self._initial_ee_pos_w = self._ee_pos_w(robot).clone()
             self._open_at_step = self._sample_open_step(robot)
 
@@ -355,7 +375,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
 
         if phase_in_cycle == 0:
             target_pos_w, gripper_cmd = self._phase_move_above_object(obj_pos_w, num_envs, device)
-            if self._event == 0 and self._open_at_step is not None:
+            if self._event == self._first_event and self._open_at_step is not None:
                 gripper_cmd[self._step_count < self._open_at_step] = _GRIPPER_CLOSE
         elif phase_in_cycle == 1:
             target_pos_w, gripper_cmd = self._phase_approach_object(grasp_anchor_w, num_envs, device)
@@ -466,6 +486,7 @@ class ToyBlocksCollectionStateMachine(StateMachineBase):
         self._step_count = 0
         self._episode_done = False
         self._event = 0
+        self._first_event = None
         self._current_object_idx = 0
         self._open_at_step = None
         self._hover_xy_jitter_w = None
