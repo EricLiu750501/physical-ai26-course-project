@@ -19,7 +19,8 @@ with the same cases; a timeout is a failure.
 | Probe48 | `my_eval/toy_blocks_collection_eval_probe48.py` | 6301 | 48 |
 | Edge48 | `my_eval/toy_blocks_collection_eval_edge48.py` | 6302 | 48, of which N and F (32) count |
 
-RecPos and Wide are only reported. No start position of any test is used for recording.
+RecPos, Wide and Light (`my_eval/toy_blocks_collection_eval_light.py`: the scenes of the public file under light
+from outside of the recorded range) are only reported. No start position of any test is used for recording.
 
 Baseline: r5ab at 200k steps (558 demos of rounds 5a and 5b). r5ab at 300k steps is run as well, to see
 what more training alone changes.
@@ -33,6 +34,8 @@ what more training alone changes.
 4. It replaces the baseline only if M is at least **5 points** higher and none of the three parts is more
    than 10 points below the baseline. The highest M wins. Within 2 points: the one whose weakest part is
    better, then the unchanged ACT, then the one with fewer steps.
+   (Added 2026-12-14, before any round 6 training: round 6 trains in two stages, first on the demos of the
+   first recording hours, then on all demos. "Steps" counts both stages together.)
 5. If no checkpoint qualifies, the baseline stays.
 
 ## Sealed tests (decide nothing)
@@ -57,8 +60,9 @@ training data.
 
 - One model on all data instead of several small sets of equal size: the new demos are drawn evenly over
   the whole table. So the comparison is round 5 against round 6, not one factor at a time.
-- The round 6 model continues from r5ab instead of starting from ImageNet weights, with the same
-  learning rate, batch size and chunk length.
+- The round 6 model continues from r5ab at 300k steps instead of starting from ImageNet weights, with the
+  same learning rate, batch size and chunk length. It trains in two stages (see rule 4). At each change of
+  the data the optimizer state starts fresh and the normalisation comes from the new data.
 - Two of the twelve groups of Probe48 and two of the sixteen groups of Edge48 (14 layouts) have new
   positions, because the cylinder and the triangle overlapped at the start. The two files list the old and
   the new positions; every condition of the spec still holds.
