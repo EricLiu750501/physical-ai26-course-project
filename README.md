@@ -13,6 +13,8 @@ diagnosis) and links to the detailed guides below.
 
 ## Task 3 team results
 
+The [Task 3 V8 training guide](experiments/task3/training/v8/README.md) covers private dataset setup, input checks, ACT, Diffusion, SmolVLA, and resuming from a checkpoint.
+
 The team’s [experiment summary and rollout screenshots](experiments/task3/README.md) include the ACT baseline, coverage reports and the first feedback-driven dataset. The baseline reached 24/50 on recording-range positions and 0/50 on the public scene. The first refinement has finished training and awaits evaluation.
 
 ## Python environments
