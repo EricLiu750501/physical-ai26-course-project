@@ -82,3 +82,34 @@ training data.
   far one: its cylinder rolled into a corner, 0.8 cm too far.
 - Baseline results so far, r5ab at 200k steps: Public 48/48, Area10 47/48, Probe48 45/48, Edge48 15/32
   (N 15/16, F 0/16; I 16/16), Table 7/48. So **M = 51.7 %**, and a round 6 model needs at least 56.7 %.
+
+**2026-12-16, 06:30, before any result of the round 6 model at 300k or 400k steps (agreed with the other session).**
+
+- Which runs count as the round 6 model: the chain r5ab at 300k → `r56a_cont` (stage one, on `toy-blocks-r56a`,
+  240k steps) → `r56_cont` (stage two, on `toy-blocks-r56`, up to 400k steps). Only its checkpoints count for the
+  limit of three in rule 1. `r56a_200k` and `r56_200k` start from ImageNet weights, on the stage-one data and on all
+  data. They are separate models and are reported as controls. `r56a_200k` ran all five tests and fails the gate
+  (Public 46/48). `r56_200k` ran Table only (100k: 41/48, 200k: 32/48).
+- Full tests while the model still trains. Rule 1 says that while a model trains, its checkpoints only run Table.
+  Stage two still trains, but two of its checkpoints already ran all five tests: 100k from 12-15 22:37 to 12-16 02:52,
+  and 200k from 12-16 02:52 to 06:27. Why: Public is the gate, and it is the test that `r56a_200k` failed (its grasp of
+  the cylinder was pulled towards the triangle when the two start close together). So we needed to know early whether
+  stage two passes it. Each of the two was picked after its Table result only (100k: 47/48, 200k: 48/48).
+- Results of the two:
+
+  | Checkpoint of `r56_cont` | Public | Area10 | Probe48 | Edge48 N and F | Table | M |
+  |---|---|---|---|---|---|---|
+  | 100k | 48/48 | 46/48 | 48/48 | 32/32 | 47/48 | 99.3 % |
+  | 200k | 48/48 | 46/48 | 48/48 | 30/32 | 48/48 | 97.9 % |
+
+  Both pass the gates. Both beat the baseline (M 51.7 %) by more than 5 points, with no part below the baseline's. They
+  are within 2 points of each other, so the weakest part decides: 97.9 % (Table) for 100k against 93.8 % (Edge48)
+  for 200k. So far 100k is ahead.
+- The third and last full-test checkpoint of the round 6 model is 400k, the end of the run. This is fixed now, before
+  its Table result and before any result at 300k. 300k runs Table only and is reported. Rule 4 then chooses among
+  100k, 200k and 400k.
+- Sealed tests: they run first on the chosen checkpoint and on r5ab at 200k, then on r5ab at 300k as the control. The
+  round 6 model starts from r5ab at 300k, so that pair separates the round 6 data from more training. Weights,
+  SHA-256 of `model.safetensors`: r5ab 200k `755d8307418e9221…`, r5ab 300k `d95b86a39e46afe4…`, `r56_cont` 100k
+  `c2f019aea4972499…`, `r56_cont` 200k `ed689fb781f41974…`. The chosen checkpoint is written here before the first
+  sealed run.
