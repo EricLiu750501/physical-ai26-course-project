@@ -356,7 +356,7 @@ describes a real gap in the data before it is filled.
     [r3], [265], [27/27 #ok], [12/12 #ok], [6/6 #ok], [6/6 #ok], [], [], [],
     [r4], [235], [27/27 #ok], [12/12 #ok], [6/6 #ok], [], [9/9 #ok], [22/27 #no], [],
     [r5ab], [558], [27/27 #ok], [12/12 #ok], [6/6 #ok], [], [9/9 #ok], [27/27 #ok], [35/90 #no],
-    [r56], [2,201], [27/27 #ok], [12/12 #ok], [6/6 #ok], [], [9/9 #ok], [27/27 #ok], [#todo[R56_R6] #ok],
+    [r56], [2,201], [27/27 #ok], [12/12 #ok], [6/6 #ok], [], [9/9 #ok], [27/27 #ok], [90/90 #ok],
     top,
   ),
   caption: [Verification results: cells (or phrases) that reach the minimum / all cells, summed over
@@ -405,8 +405,8 @@ data (@tab:inout). Only one table layout had all three blocks inside, and that o
     [r5ab 200k (r5ab)], [Edge48], [bridge 2 cm inside (16), 2 cm out (16), 6 cm out (16)], [16/16], [15/32 (0/16 at 6 cm)],
     [r5ab 200k (r5ab)], [Table], [all three blocks covered in 1 run; bridge covered in 15], [1/1; bridge: 6/15], [6/47; bridge: 1/33],
     [r5ab 200k (r5ab)], [RecPos (24)], [course recording positions: bridge 6–16 cm, triangle 3–13 cm outside], [—], [0/24],
-    [r56 cont. 100k (r56)], [Edge48], [#todo[COMPARE_R56_E]], [#todo[in]], [#todo[out]],
-    [r56 cont. 100k (r56)], [Table + Sealed T], [#todo[COMPARE_R56]], [#todo[in]], [#todo[out]],
+    [r56 cont. 100k (r56)], [Edge48], [all 48 runs inside, the 6 cm-out bridge too], [48/48], [0/0],
+    [r56 cont. 100k (r56)], [Table + Sealed T], [all 96 runs inside (seeds 42 and 6403)], [91/96], [0/0],
     top,
   ),
   caption: [Success inside and outside the area covered by the policy's training data, from
