@@ -164,3 +164,28 @@ training data.
 - In the sealed Public run the cylinder grasp is pulled towards the triangle by at most 1.10 cm (pairs closer than
   12 cm, n 22).
 - Next, the control r5ab 300k runs the same four sealed tests. Its results are added below.
+
+**2026-12-16, 20:50, sealed tests of the control r5ab 300k, each run once.**
+
+- r5ab 300k is the checkpoint that round 6 training started from. It has 100k more steps on the round 5 data than the
+  baseline, and no round 6 data. Runs as above: test code 299d6ab, 4 environments, 60 s, `--trace`; queue names
+  `v2_r5ab_300k_sealedP`, `_sealedE`, `_sealedT` and `_sealedPub`. `sealed_compare.py` checked the file hashes, the
+  seeds, the 48 episodes and the paired layouts, as before.
+
+  | Sealed test | r5ab 300k (control) | r5ab 200k | Only 300k / only 200k | Log (300k) |
+  |---|---|---|---|---|
+  | New combinations (sealed_p, 6401) | 48/48 | 48/48 | 0 / 0 | 20261216-173726 |
+  | Over the old edge, N and F (sealed_e, 6402) | 14/32 | 14/32 | 1 / 1 | 20261216-181455 |
+  | Whole table (6403) | 5/48 | 6/48 | 2 / 3 | 20261216-190956 |
+  | Public (6404) | 48/48 | 48/48 | 0 / 0 | 20261216-200620 |
+
+- M: 51.4 % for r5ab 300k against 52.1 % for r5ab 200k, a difference of −0.7 points, 95 % interval −4.9 to +3.5
+  (bootstrap of groups, seed 6501, 10000 draws). The extra 100k steps on the round 5 data change nothing that these
+  tests can measure.
+- `r56_cont` 100k against the control: M 97.2 % against 51.4 %, +45.8 points, 95 % interval +41.3 to +50.3. On the
+  same layouts 57 episodes succeed only with `r56_cont` 100k (E 18, T 39) and none only with the control.
+- Sealed_e in detail (`probe_report.py`) is the same for both r5ab checkpoints: inside 16/16, 2 cm out 14/16, 6 cm out
+  0/16. At 6 cm out the hand stops 6.4 cm from the bridge with 300k steps and 5.7 cm with 200k. More steps on the same
+  data do not move the reach of the policy past its data.
+- Conclusion: the gain of the chosen checkpoint comes from the round 6 data. Training longer on the round 5 data did
+  not help, and the from-scratch control `r56a_200k` reached Table 47/48 with the baseline's 200k steps.
