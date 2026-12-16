@@ -139,3 +139,28 @@ training data.
   (46/48).
 - Sealed tests from now on, each once: `r56_cont` 100k and r5ab 200k in pairs (sealed_p 6401, sealed_e 6402, Table
   6403, Public 6404), then r5ab 300k as the control. 400k gets no sealed test.
+
+**2026-12-16, 17:40, sealed tests of the chosen checkpoint and the baseline, each run once.**
+
+- Runs: test code 299d6ab (`~/pai_logs/wt-v4`), 4 environments, 60 s, `--trace`; queue names `v2_<model>_sealedP`,
+  `_sealedE`, `_sealedT` and `_sealedPub`. `~/pai_logs/scripts/sealed_compare.py` checked that every run used the file hash
+  and the seed written above, with 48 episodes, and that both models started every episode from the same layout.
+
+  | Sealed test | `r56_cont` 100k | r5ab 200k | Only 100k / only r5ab | Logs (100k, r5ab) |
+  |---|---|---|---|---|
+  | New combinations (sealed_p, 6401) | 48/48 | 48/48 | 0 / 0 | 20261216-115120, 20261216-122929 |
+  | Over the old edge, N and F (sealed_e, 6402) | 32/32 | 14/32 | 18 / 0 | 20261216-130759, 20261216-134720 |
+  | Whole table (6403) | 44/48 | 6/48 | 38 / 0 | 20261216-144135, 20261216-152551 |
+  | Public (6404) | 48/48 | 48/48 | 0 / 0 | 20261216-162116, 20261216-165907 |
+
+- M: 97.2 % for `r56_cont` 100k against 52.1 % for r5ab 200k, a difference of +45.1 points, 95 % interval +40.3 to
+  +49.7 (bootstrap of groups, seed 6501, 10000 draws). Public of the chosen checkpoint: 48/48. **Both goals are met**:
+  M at least 5 points above the baseline, and Public at least 47/48.
+- All four whole-table failures of 100k ran to the time limit:
+  - episode 20: the cylinder grasp landed 3.8 cm towards the triangle and knocked the cylinder off the table;
+  - episode 25: the cylinder rolled 27 cm in the first 3 s after the drop, before the arm reached it;
+  - episode 29: the cylinder took four closes and was lifted at 44.6 s, too late for the triangle;
+  - episode 45: the bridge lay in the corner near the arm (3.455, 0.664), and eight closes landed 3 to 6 cm off it.
+- In the sealed Public run the cylinder grasp is pulled towards the triangle by at most 1.10 cm (pairs closer than
+  12 cm, n 22).
+- Next, the control r5ab 300k runs the same four sealed tests. Its results are added below.
