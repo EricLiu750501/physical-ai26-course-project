@@ -113,3 +113,29 @@ training data.
   SHA-256 of `model.safetensors`: r5ab 200k `755d8307418e9221…`, r5ab 300k `d95b86a39e46afe4…`, `r56_cont` 100k
   `c2f019aea4972499…`, `r56_cont` 200k `ed689fb781f41974…`. The chosen checkpoint is written here before the first
   sealed run.
+
+**2026-12-16, 11:50, after the five tests of 400k and before any sealed test (agreed with the other session).**
+
+- Results of the third full-test checkpoint, `r56_cont` at 400k, the end of the run (SHA-256 of `model.safetensors`
+  `ae5fae0850948934…`): Public 48/48, Area10 47/48, Probe48 48/48, Edge48 N and F 32/32, Table 47/48. 300k ran
+  Table only: 47/48.
+- Rule 4 among the three full-test checkpoints of the round 6 model ("steps" counts both stages: 240k of stage one plus
+  those of stage two):
+
+  | Checkpoint of `r56_cont` | Steps | Public | Area10 | Probe48 | Edge48 N and F | Table | M | Weakest part |
+  |---|---|---|---|---|---|---|---|---|
+  | 100k | 340k | 48/48 | 46/48 | 48/48 | 32/32 | 47/48 | 99.3 % | 97.9 % |
+  | 200k | 440k | 48/48 | 46/48 | 48/48 | 30/32 | 48/48 | 97.9 % | 93.8 % |
+  | 400k | 640k | 48/48 | 47/48 | 48/48 | 32/32 | 47/48 | 99.3 % | 97.9 % |
+
+  All three pass the gates (Public at least 47/48, Area10 at least 45/48). All three beat the baseline (M 51.7 %) by more than 5 points, with no part below the baseline's. All three
+  are within 2 points of the highest M. The weakest part is best for 100k and 400k (97.9 %, Table); both are the
+  unchanged ACT; 100k has fewer steps. **The chosen checkpoint is `r56_cont` at 100k**, SHA-256 of `model.safetensors`
+  `c2f019aea4972499…`.
+- Reported, decides nothing: on Public, the grasp of the cylinder is pulled towards the triangle when the two start
+  less than 12 cm apart. The largest pull is 2.31 cm for 100k, 1.56 cm for 200k and 0.93 cm for 400k (r5ab 200k:
+  0.82 cm; `r56a_200k`, which failed Public: 4.46 cm). On Table, 100k fails episode 16 (bridge pushed) and 400k fails
+  episode 22 (cylinder pushed). On Area10, 400k also solves episode 33 (47/48), which 100k and 200k fail
+  (46/48).
+- Sealed tests from now on, each once: `r56_cont` 100k and r5ab 200k in pairs (sealed_p 6401, sealed_e 6402, Table
+  6403, Public 6404), then r5ab 300k as the control. 400k gets no sealed test.
