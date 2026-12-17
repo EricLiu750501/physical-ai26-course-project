@@ -6,9 +6,34 @@ import json
 from pathlib import Path
 
 
-def verify_manifest(root):
+# Hash of each release's SHA256SUMS, also shared by the offline ZIP.
+RELEASES = {
+    "train": (189, "1baae2ec8434d6b8d6a83d573e55163adcf0383bf61f2a5d6072e86f1522331a"),
+    "val": (22, "c01f406e3050b55edf8e1a9f77f4f35d70d2a2e8aeccbb56124fee3cab740eec"),
+}
+
+
+def verify_manifest(root, role="train"):
+    root = root.resolve()
+    locations = (
+        root / "SHA256SUMS",
+        root.parent / "verification/SHA256SUMS",
+        root.parent.parent.parent / "verification" / root.name / "SHA256SUMS",
+    )
+    manifest = next((p for p in locations if p.is_file()), None)
+    if manifest is None:
+        raise FileNotFoundError(
+            "Missing SHA256SUMS. Keep the ZIP's verification folder next to the dataset or complete the Hub download."
+        )
+    contents = manifest.read_bytes()
+    count, fingerprint = RELEASES[role]
+    if hashlib.sha256(contents).hexdigest() != fingerprint:
+        raise ValueError(
+            f"Unexpected V8 {role} manifest. Check role and download path."
+        )
+    print(f"Checking {count} {role} files against the V8 release...", flush=True)
     entries = {}
-    for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+    for line in contents.decode("utf-8").splitlines():
         digest, rel = line.split("  ", 1)
         path = root / rel
         if not path.resolve().is_relative_to(root.resolve()) or rel in entries:
@@ -18,8 +43,20 @@ def verify_manifest(root):
                 raise ValueError(f"File differs from the release: {rel}")
         entries[rel] = digest
     required = {"meta/info.json", "meta/stats.json", "meta/tasks.parquet"}
-    if not required.issubset(entries):
-        raise ValueError("Incomplete manifest")
+    actual = {
+        p.relative_to(root).as_posix()
+        for sub in ("data", "videos", "meta")
+        for p in (root / sub).rglob("*")
+        if p.is_file() and p.suffix in {".parquet", ".json", ".mp4"}
+    }
+    if (
+        actual != set(entries)
+        or len(entries) != count
+        or not required.issubset(entries)
+    ):
+        raise ValueError(
+            "Unexpected or missing release files. Use a separate folder for each split."
+        )
     return len(entries)
 
 
@@ -39,7 +76,7 @@ def main():
             "Unexpected dataset or split. Do not use the validation set for training."
         )
     if args.hash:
-        print("Files verified:", verify_manifest(root), flush=True)
+        print("Files verified:", verify_manifest(root, args.role), flush=True)
 
     import torch
     from lerobot.datasets.lerobot_dataset import LeRobotDataset

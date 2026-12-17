@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
+# Low-level launcher. For setup, checks, logging and packaging use run.sh.
 # Linux / WSL, Python 3.11 and LeRobot 0.4.4. Only start training on explicit invocation.
 set -euo pipefail
 policy="${1:-}"
 case "$policy" in
-  act)       extra=(--policy.chunk_size=50 --policy.n_action_steps=25 --policy.dim_model=256 --policy.dim_feedforward=1024 --policy.n_encoder_layers=3 --policy.n_decoder_layers=1) ;;
+  act)       extra=(--policy.use_amp=true --policy.chunk_size=50 --policy.n_action_steps=25 --policy.dim_model=256 --policy.dim_feedforward=1024 --policy.n_encoder_layers=3 --policy.n_decoder_layers=1) ;;
   diffusion) extra=() ;;
   smolvla)   extra=(--policy.load_vlm_weights=true) ;;
   *) echo 'Usage: bash train.sh act|diffusion|smolvla [--dry-run]' >&2; exit 2 ;;
@@ -30,7 +31,7 @@ args=(lerobot-train
   --dataset.repo_id=local/task3_v8_team_train "--dataset.root=$root" --dataset.video_backend=pyav
   "--policy.type=$policy" "${extra[@]}" --policy.device=cuda --policy.push_to_hub=false
   "--seed=${SEED:-1000}" "--steps=${STEPS:-100000}" "--batch_size=${BATCH:-4}"
-  "--num_workers=${WORKERS:-2}" --eval_freq=0 --save_freq=10000 --log_freq=100
+  "--num_workers=${WORKERS:-2}" --eval_freq=0 "--save_freq=${SAVE_FREQ:-10000}" "--log_freq=${LOG_FREQ:-100}"
   --wandb.enable=false "--output_dir=$output")
 if [[ "${2:-}" == --dry-run ]]; then printf '%q ' "${args[@]}"; printf '\n'; exit 0; fi
 exec "${args[@]}"
