@@ -1,0 +1,492 @@
+{
+  "episodes": 100,
+  "frames": 276622,
+  "fps": 60,
+  "cameras": [
+    "observation.images.front",
+    "observation.images.wrist"
+  ],
+  "samples_per_camera_episode": 3,
+  "readback": [
+    {
+      "episode_index": 0,
+      "frames": 2742
+    },
+    {
+      "episode_index": 1,
+      "frames": 2742
+    },
+    {
+      "episode_index": 2,
+      "frames": 2742
+    },
+    {
+      "episode_index": 3,
+      "frames": 2742
+    },
+    {
+      "episode_index": 4,
+      "frames": 2983
+    },
+    {
+      "episode_index": 5,
+      "frames": 2983
+    },
+    {
+      "episode_index": 6,
+      "frames": 2983
+    },
+    {
+      "episode_index": 7,
+      "frames": 3155
+    },
+    {
+      "episode_index": 8,
+      "frames": 3155
+    },
+    {
+      "episode_index": 9,
+      "frames": 3155
+    },
+    {
+      "episode_index": 10,
+      "frames": 2754
+    },
+    {
+      "episode_index": 11,
+      "frames": 2754
+    },
+    {
+      "episode_index": 12,
+      "frames": 2754
+    },
+    {
+      "episode_index": 13,
+      "frames": 2754
+    },
+    {
+      "episode_index": 14,
+      "frames": 2650
+    },
+    {
+      "episode_index": 15,
+      "frames": 2650
+    },
+    {
+      "episode_index": 16,
+      "frames": 2650
+    },
+    {
+      "episode_index": 17,
+      "frames": 2650
+    },
+    {
+      "episode_index": 18,
+      "frames": 2590
+    },
+    {
+      "episode_index": 19,
+      "frames": 2590
+    },
+    {
+      "episode_index": 20,
+      "frames": 2590
+    },
+    {
+      "episode_index": 21,
+      "frames": 2590
+    },
+    {
+      "episode_index": 22,
+      "frames": 2768
+    },
+    {
+      "episode_index": 23,
+      "frames": 2768
+    },
+    {
+      "episode_index": 24,
+      "frames": 2768
+    },
+    {
+      "episode_index": 25,
+      "frames": 2768
+    },
+    {
+      "episode_index": 26,
+      "frames": 2608
+    },
+    {
+      "episode_index": 27,
+      "frames": 2608
+    },
+    {
+      "episode_index": 28,
+      "frames": 2608
+    },
+    {
+      "episode_index": 29,
+      "frames": 2608
+    },
+    {
+      "episode_index": 30,
+      "frames": 2684
+    },
+    {
+      "episode_index": 31,
+      "frames": 2684
+    },
+    {
+      "episode_index": 32,
+      "frames": 2684
+    },
+    {
+      "episode_index": 33,
+      "frames": 2684
+    },
+    {
+      "episode_index": 34,
+      "frames": 3023
+    },
+    {
+      "episode_index": 35,
+      "frames": 3023
+    },
+    {
+      "episode_index": 36,
+      "frames": 3023
+    },
+    {
+      "episode_index": 37,
+      "frames": 2834
+    },
+    {
+      "episode_index": 38,
+      "frames": 2834
+    },
+    {
+      "episode_index": 39,
+      "frames": 2834
+    },
+    {
+      "episode_index": 40,
+      "frames": 2834
+    },
+    {
+      "episode_index": 41,
+      "frames": 2828
+    },
+    {
+      "episode_index": 42,
+      "frames": 2828
+    },
+    {
+      "episode_index": 43,
+      "frames": 2828
+    },
+    {
+      "episode_index": 44,
+      "frames": 2828
+    },
+    {
+      "episode_index": 45,
+      "frames": 3000
+    },
+    {
+      "episode_index": 46,
+      "frames": 3000
+    },
+    {
+      "episode_index": 47,
+      "frames": 3000
+    },
+    {
+      "episode_index": 48,
+      "frames": 2602
+    },
+    {
+      "episode_index": 49,
+      "frames": 2602
+    },
+    {
+      "episode_index": 50,
+      "frames": 2602
+    },
+    {
+      "episode_index": 51,
+      "frames": 2602
+    },
+    {
+      "episode_index": 52,
+      "frames": 2764
+    },
+    {
+      "episode_index": 53,
+      "frames": 2764
+    },
+    {
+      "episode_index": 54,
+      "frames": 2764
+    },
+    {
+      "episode_index": 55,
+      "frames": 2764
+    },
+    {
+      "episode_index": 56,
+      "frames": 2828
+    },
+    {
+      "episode_index": 57,
+      "frames": 2828
+    },
+    {
+      "episode_index": 58,
+      "frames": 2828
+    },
+    {
+      "episode_index": 59,
+      "frames": 2828
+    },
+    {
+      "episode_index": 60,
+      "frames": 2686
+    },
+    {
+      "episode_index": 61,
+      "frames": 2686
+    },
+    {
+      "episode_index": 62,
+      "frames": 2686
+    },
+    {
+      "episode_index": 63,
+      "frames": 2680
+    },
+    {
+      "episode_index": 64,
+      "frames": 2680
+    },
+    {
+      "episode_index": 65,
+      "frames": 2680
+    },
+    {
+      "episode_index": 66,
+      "frames": 2680
+    },
+    {
+      "episode_index": 67,
+      "frames": 2665
+    },
+    {
+      "episode_index": 68,
+      "frames": 2665
+    },
+    {
+      "episode_index": 69,
+      "frames": 2665
+    },
+    {
+      "episode_index": 70,
+      "frames": 2665
+    },
+    {
+      "episode_index": 71,
+      "frames": 2565
+    },
+    {
+      "episode_index": 72,
+      "frames": 2565
+    },
+    {
+      "episode_index": 73,
+      "frames": 2565
+    },
+    {
+      "episode_index": 74,
+      "frames": 2565
+    },
+    {
+      "episode_index": 75,
+      "frames": 2641
+    },
+    {
+      "episode_index": 76,
+      "frames": 2641
+    },
+    {
+      "episode_index": 77,
+      "frames": 2641
+    },
+    {
+      "episode_index": 78,
+      "frames": 2641
+    },
+    {
+      "episode_index": 79,
+      "frames": 3167
+    },
+    {
+      "episode_index": 80,
+      "frames": 3167
+    },
+    {
+      "episode_index": 81,
+      "frames": 2957
+    },
+    {
+      "episode_index": 82,
+      "frames": 2957
+    },
+    {
+      "episode_index": 83,
+      "frames": 2957
+    },
+    {
+      "episode_index": 84,
+      "frames": 2957
+    },
+    {
+      "episode_index": 85,
+      "frames": 2669
+    },
+    {
+      "episode_index": 86,
+      "frames": 2669
+    },
+    {
+      "episode_index": 87,
+      "frames": 2669
+    },
+    {
+      "episode_index": 88,
+      "frames": 2669
+    },
+    {
+      "episode_index": 89,
+      "frames": 2791
+    },
+    {
+      "episode_index": 90,
+      "frames": 2791
+    },
+    {
+      "episode_index": 91,
+      "frames": 2791
+    },
+    {
+      "episode_index": 92,
+      "frames": 2791
+    },
+    {
+      "episode_index": 93,
+      "frames": 2776
+    },
+    {
+      "episode_index": 94,
+      "frames": 2776
+    },
+    {
+      "episode_index": 95,
+      "frames": 2776
+    },
+    {
+      "episode_index": 96,
+      "frames": 2776
+    },
+    {
+      "episode_index": 97,
+      "frames": 2721
+    },
+    {
+      "episode_index": 98,
+      "frames": 2721
+    },
+    {
+      "episode_index": 99,
+      "frames": 2721
+    }
+  ],
+  "official_check": {
+    "episodes": 100,
+    "official_in_box_last_frame": 89,
+    "failed_episodes": [
+      10,
+      15,
+      17,
+      20,
+      28,
+      31,
+      35,
+      57,
+      68,
+      82,
+      88
+    ],
+    "frames_per_episode": {
+      "min": 2565,
+      "median": 2748.0,
+      "max": 3167
+    }
+  },
+  "sources": [
+    {
+      "name": "task3_robust100_v1_batch001",
+      "successful": 14,
+      "frames": 40398,
+      "seed": 3001,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch002",
+      "successful": 12,
+      "frames": 32032,
+      "seed": 3002,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch003",
+      "successful": 15,
+      "frames": 41573,
+      "seed": 3003,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch004",
+      "successful": 15,
+      "frames": 41776,
+      "seed": 3004,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch005",
+      "successful": 11,
+      "frames": 30090,
+      "seed": 3005,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch006",
+      "successful": 12,
+      "frames": 31484,
+      "seed": 3006,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch007",
+      "successful": 14,
+      "frames": 40002,
+      "seed": 3007,
+      "attempts": 16
+    },
+    {
+      "name": "task3_robust100_v1_batch008",
+      "successful": 8,
+      "frames": 21988,
+      "seed": 3008,
+      "attempts": 8
+    }
+  ]
+}

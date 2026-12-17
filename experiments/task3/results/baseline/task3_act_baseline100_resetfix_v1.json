@@ -1,0 +1,29 @@
+{
+  "dataset": "task3_baseline100_v1",
+  "training_episodes": 100,
+  "training_steps": 20000,
+  "checkpoint_sha256": "823FC378F81402AA7D977E329094CB00BE9461F75BBA2A658CA1F76502F25833",
+  "rollout_commit": "99327bfdbab576536b0250055b45ba6d5448d718",
+  "rerenders_on_reset": 5,
+  "evaluation_seed": 2417,
+  "groups": {
+    "id": {
+      "successes_before": 0,
+      "successes": 0,
+      "matching_initial_conditions": 20,
+      "episodes": 20,
+      "success_rate": 0.0,
+      "rollout": "id.jsonl",
+      "coverage_report": "coverage_id.log"
+    },
+    "public": {
+      "successes_before": 0,
+      "successes": 0,
+      "matching_initial_conditions": 20,
+      "episodes": 20,
+      "success_rate": 0.0,
+      "rollout": "public.jsonl",
+      "coverage_report": "coverage_public.log"
+    }
+  }
+}

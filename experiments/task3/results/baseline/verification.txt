@@ -1,0 +1,91 @@
+Store   : /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1
+Spec    : object_pose  (/home/user/physical_final/physical-ai26-course-project/my_specs/object_pose.ttl)
+Episodes: 100
+
+[blue_block] x=3.300..3.450  y=0.750..0.850  covered 4/6 cells (>= 3 each)
+
+[green_block] x=3.200..3.500  y=0.780..1.000  covered 4/24 cells (>= 3 each)
+
+[red_block] x=3.350..3.550  y=0.670..0.970  covered 6/24 cells (>= 3 each)
+
+VIOLATION 'blue_block' cell (i=0, j=0) x=[3.3, 3.35] y=[0.75, 0.8] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/0]
+VIOLATION 'blue_block' cell (i=0, j=1) x=[3.3, 3.35] y=[0.8, 0.85] has 0 episode(s); needs at least 3  [spec/object_pose/blue_block_grid/cell/3]
+VIOLATION 'green_block' cell (i=0, j=0) x=[3.2, 3.25] y=[0.78, 0.835] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/0]
+VIOLATION 'green_block' cell (i=0, j=1) x=[3.2, 3.25] y=[0.835, 0.89] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/6]
+VIOLATION 'green_block' cell (i=1, j=0) x=[3.25, 3.3] y=[0.78, 0.835] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/1]
+VIOLATION 'green_block' cell (i=1, j=1) x=[3.25, 3.3] y=[0.835, 0.89] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/7]
+VIOLATION 'green_block' cell (i=2, j=0) x=[3.3, 3.35] y=[0.78, 0.835] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/2]
+VIOLATION 'green_block' cell (i=2, j=1) x=[3.3, 3.35] y=[0.835, 0.89] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/8]
+VIOLATION 'green_block' cell (i=2, j=2) x=[3.3, 3.35] y=[0.89, 0.945] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/14]
+VIOLATION 'green_block' cell (i=2, j=3) x=[3.3, 3.35] y=[0.945, 1] has 0 episode(s); needs at least 3  [spec/object_pose/green_block_grid/cell/20]
+          ... and 30 more VIOLATION lines (all of them are in findings/*.ttl in the store)
+
+RESULT: coverage spec NOT met
+
+================================================================================
+
+Store   : /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1
+Spec    : image_augmentation  (/home/user/physical_final/physical-ai26-course-project/my_specs/image_augmentation.ttl)
+Episodes: 100
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K  covered 2/9 cells (>= 3 each)
+
+VIOLATION 'rect_light' cell (i=0, j=0) intensity=[2500, 4333.33] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/0]
+VIOLATION 'rect_light' cell (i=1, j=0) intensity=[4333.33, 6166.67] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/1]
+VIOLATION 'rect_light' cell (i=2, j=0) intensity=[6166.67, 8000] temperature=[3000, 4166.67] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/2]
+VIOLATION 'rect_light' cell (i=0, j=1) intensity=[2500, 4333.33] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/3]
+VIOLATION 'rect_light' cell (i=2, j=1) intensity=[6166.67, 8000] temperature=[4166.67, 5333.33] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/5]
+VIOLATION 'rect_light' cell (i=0, j=2) intensity=[2500, 4333.33] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/6]
+VIOLATION 'rect_light' cell (i=2, j=2) intensity=[6166.67, 8000] temperature=[5333.33, 6500] K has 0 episode(s); needs at least 3  [spec/image_augmentation/rect_light_requirement/cell/8]
+
+RESULT: coverage spec NOT met
+
+Findings written to /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/findings/
+Figures written to /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/figures/ (4):
+  /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/figures/object_pose__blue_block.png
+  /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/figures/object_pose__green_block.png
+  /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/figures/object_pose__red_block.png
+  /mnt/d/IsaacSim/Task3/verification/formal_v1/stores/task3_baseline100_v1/figures/image_augmentation__rect_light.png
+Traceback (most recent call last):
+  File "/home/user/physical_final/physical-ai26-course-project/scripts/store.py", line 256, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/physical_final/physical-ai26-course-project/scripts/store.py", line 248, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/home/user/physical_final/physical-ai26-course-project/scripts/store.py", line 99, in cmd_verify
+    _write_json(args, result)
+  File "/home/user/physical_final/physical-ai26-course-project/scripts/store.py", line 75, in _write_json
+    args.json.write_text(json.dumps(result.to_dict(), indent=2) + "\n")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Decimal is not JSON serializable
+verify exit 1

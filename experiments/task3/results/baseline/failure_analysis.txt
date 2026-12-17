@@ -1,0 +1,102 @@
+{"case": "id_te", "lighting": "original", "damping": "original", "success": "24/50", "blocks_in_box_at_end": {"0": 14, "1": 1, "2": 11, "3": 24}, "failure_stage": {"next_block_not_lifted": 12, "never_lifted_any": 14, "success": 24}, "objects_lifted_episodes": {"green_block": 35, "blue_block": 36, "red_block": 24}, "objects_in_box_episodes": {"green_block": 35, "blue_block": 36, "red_block": 24}, "drops_outside_box": 1, "close_events": 159, "close_events_within_2cm": 62, "close_events_lifting_object": 95, "close_xy_cm_median": 3.5, "stall_seconds_median": 0.0, "track_err_l2_median": 0.021538388462257443}
+  ep00 fail end=3599 box=2 g:B b:B r:- stall=18.6s trk=0.009 | next_block_not_lifted | closes: 276@g1.3cm+; 978@b3.5cm+; 1686@r4.9cm
+  ep01 fail end=3599 box=0 g:- b:- r:- stall=0.0s trk=0.019 | never_lifted_any | closes: 276@g2.0cm; 1008@g7.2cm; 2010@g8.8cm; 2820@g9.6cm; 3576@g8.3cm
+  ep02 fail end=3599 box=2 g:B b:B r:- stall=3.5s trk=0.019 | next_block_not_lifted | closes: 300@g1.1cm+; 954@b4.0cm+; 1680@r5.4cm
+  ep03 succ end=2335 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 294@g1.1cm+; 1068@b3.7cm+; 1770@r3.9cm+
+  ep04 succ end=2259 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 294@g1.2cm+; 1032@b3.8cm+; 1752@r3.5cm+
+  ep05 succ end=2117 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 294@g1.5cm+; 1014@b3.9cm+; 1728@r2.4cm+
+  ep06 fail end=3599 box=2 g:B b:B r:- stall=5.9s trk=0.015 | next_block_not_lifted | closes: 324@g0.8cm+; 1104@b3.5cm+; 1806@r5.5cm
+  ep07 succ end=2164 box=3 g:B b:B r:B stall=0.0s trk=0.026 | success | closes: 306@g0.4cm+; 1080@b4.0cm+; 1800@r0.6cm+
+  ep08 succ end=2096 box=3 g:B b:B r:B stall=0.0s trk=0.028 | success | closes: 288@g0.7cm+; 1026@b3.4cm+; 1740@r0.8cm+
+  ep09 fail end=3599 box=0 g:- b:- r:- stall=2.6s trk=0.018 | never_lifted_any | closes: 294@g1.7cm; 972@g6.8cm; 1512@g10.3cm; 2544@g11.4cm; 2706@g4.9cm; 3426@g10.2cm
+  ep10 fail end=3599 box=0 g:- b:- r:- stall=0.4s trk=0.019 | never_lifted_any | closes: 324@g1.7cm; 1134@g9.2cm; 2286@g6.9cm; 3270@g8.6cm
+  ep11 succ end=2047 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 312@g1.3cm+; 984@b3.7cm+; 1674@r2.1cm+
+  ep12 succ end=2096 box=3 g:B b:B r:B stall=0.0s trk=0.028 | success | closes: 294@g1.1cm+; 978@b3.6cm+; 1668@r2.8cm+
+  ep13 succ end=2117 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 300@g1.3cm+; 1026@b2.6cm+; 1764@r0.9cm+
+  ep14 fail end=3599 box=1 g:- b:B r:- stall=15.8s trk=0.016 | next_block_not_lifted | closes: 312@g1.6cm; 744@b4.5cm+; 1710@g10.2cm
+  ep15 fail end=3599 box=2 g:B b:B r:- stall=5.1s trk=0.017 | next_block_not_lifted | closes: 306@g1.6cm+; 1014@b3.4cm+; 1704@r5.7cm
+  ep16 succ end=2010 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 294@g0.9cm+; 954@b3.2cm+; 1656@r1.7cm+
+  ep17 succ end=2132 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 300@g1.4cm+; 1044@b3.7cm+; 1764@r0.1cm+
+  ep18 fail end=3599 box=2 g:B b:B r:- stall=11.9s trk=0.011 | next_block_not_lifted | closes: 288@g0.6cm+; 1014@b4.0cm+; 1710@r4.3cm
+  ep19 fail end=3599 box=2 g:B b:B r:- stall=11.5s trk=0.012 | next_block_not_lifted | closes: 300@g1.4cm+; 1032@b3.6cm+; 1734@r4.8cm
+  ep20 succ end=2094 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 288@g1.1cm+; 1026@b3.9cm+; 1728@r0.6cm+
+  ep21 succ end=2027 box=3 g:B b:B r:B stall=0.0s trk=0.028 | success | closes: 276@g1.0cm+; 942@b3.8cm+; 1650@r2.2cm+
+  ep22 fail end=3599 box=0 g:- b:- r:- stall=0.0s trk=0.020 | never_lifted_any | closes: 336@g1.5cm; 810@b4.5cm; 1440@g9.3cm; 2346@g9.3cm; 3414@g9.4cm
+  ep23 succ end=2168 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 312@g1.2cm+; 972@b4.3cm+; 1692@r2.6cm+
+  ep24 succ end=2126 box=3 g:B b:B r:B stall=0.0s trk=0.026 | success | closes: 294@g1.3cm+; 1062@b3.7cm+; 1758@r1.2cm+
+  ep25 succ end=2152 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 300@g1.0cm+; 1080@b3.4cm+; 1782@r1.2cm+
+  ep26 fail end=3599 box=0 g:- b:- r:- stall=0.0s trk=0.016 | never_lifted_any | closes: 324@g2.3cm; 774@g10.8cm; 1086@g10.9cm; 1986@g8.2cm; 2958@g8.6cm
+  ep27 fail end=3599 box=0 g:- b:- r:- stall=33.8s trk=0.002 | never_lifted_any | closes: 312@g1.3cm
+  ep28 succ end=2336 box=3 g:B b:B r:B stall=0.0s trk=0.026 | success | closes: 306@g1.1cm+; 1032@b3.9cm+; 1728@r2.9cm+
+  ep29 fail end=3599 box=0 g:- b:- r:- stall=38.7s trk=0.002 | never_lifted_any | closes: 294@g1.6cm
+  ep30 succ end=2167 box=3 g:B b:B r:B stall=0.0s trk=0.026 | success | closes: 306@g0.9cm+; 1098@b3.7cm+; 1794@r0.5cm+
+  ep31 fail end=3599 box=0 g:- b:- r:- stall=17.3s trk=0.022 | never_lifted_any | closes: 306@g1.5cm; 2292@g10.1cm
+  ep32 fail end=3599 box=2 g:B b:B r:- stall=5.1s trk=0.017 | next_block_not_lifted | closes: 294@g0.7cm+; 1002@b3.5cm+; 1698@r5.5cm
+  ep33 fail end=3599 box=2 g:B b:B r:- stall=17.0s trk=0.013 | next_block_not_lifted | closes: 294@g0.9cm+; 1026@b3.8cm+; 1722@r5.0cm
+  ep34 fail end=3599 box=2 g:B b:B r:- stall=22.8s trk=0.012 | next_block_not_lifted | closes: 300@g1.2cm+; 1032@b4.0cm+; 1728@r5.2cm
+  ep35 succ end=2115 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 306@g1.5cm+; 1038@b3.7cm+; 1740@r2.0cm+
+  ep36 succ end=2283 box=3 g:B b:B r:B stall=0.2s trk=0.027 | success | closes: 294@g1.2cm+; 1140@b4.0cm+; 1866@r2.4cm+
+  ep37 succ end=2037 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 288@g1.4cm+; 960@b3.7cm+; 1662@r1.6cm+
+  ep38 succ end=2128 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 318@g1.1cm+; 1062@b3.9cm+; 1764@r0.5cm+
+  ep39 fail end=3599 box=0 g:- b:- r:- stall=5.2s trk=0.016 | never_lifted_any | closes: 312@g1.5cm; 2394@r2.4cm; 3090@b4.5cm; 3534@r15.9cm
+  ep40 succ end=2159 box=3 g:B b:B r:B stall=0.0s trk=0.026 | success | closes: 300@g0.8cm+; 1038@b4.4cm+; 1752@r2.5cm+
+  ep41 fail end=3599 box=2 g:B b:B r:- stall=5.1s trk=0.021 | next_block_not_lifted | closes: 294@g0.4cm+; 1026@b3.8cm+; 1722@r5.2cm
+  ep42 fail end=3599 box=0 g:- b:- r:- stall=9.8s trk=0.017 | never_lifted_any | closes: 312@g1.7cm; 1458@g8.5cm; 3408@g8.0cm
+  ep43 fail end=3599 box=0 g:- b:- r:- stall=30.7s trk=0.009 | never_lifted_any | closes: 300@g1.8cm; 936@r11.8cm
+  ep44 fail end=3599 box=2 g:B b:B r:- stall=27.2s trk=0.006 | next_block_not_lifted | closes: 306@g1.0cm+; 1002@b4.1cm+; 1698@r5.0cm
+  ep45 succ end=2032 box=3 g:B b:B r:B stall=0.0s trk=0.027 | success | closes: 288@g1.2cm+; 972@b3.6cm+; 1668@r1.4cm+
+  ep46 fail end=3599 box=0 g:- b:- r:- stall=0.0s trk=0.013 | never_lifted_any | closes: 318@g1.2cm; 1008@g8.6cm; 1950@g8.4cm; 2832@g8.5cm
+  ep47 fail end=3599 box=0 g:- b:- r:- stall=0.0s trk=0.016 | never_lifted_any | closes: 312@g1.8cm; 1038@g8.4cm; 1980@g9.1cm; 2952@g5.4cm
+  ep48 succ end=2522 box=3 g:B b:B r:B stall=0.0s trk=0.023 | success | closes: 282@g1.2cm+; 996@b3.9cm+; 1698@r4.0cm+
+  ep49 fail end=3599 box=0 g:- b:- r:- stall=3.8s trk=0.016 | never_lifted_any | closes: 306@g1.4cm; 1380@g8.8cm; 1974@g13.8cm; 1986@g13.8cm; 2922@g9.1cm
+{"case": "public_te", "lighting": "original", "damping": "original", "success": "0/50", "blocks_in_box_at_end": {"0": 50, "1": 0, "2": 0, "3": 0}, "failure_stage": {"never_lifted_any": 50}, "objects_lifted_episodes": {"green_block": 0, "blue_block": 0, "red_block": 0}, "objects_in_box_episodes": {"green_block": 0, "blue_block": 0, "red_block": 0}, "drops_outside_box": 0, "close_events": 0, "close_events_within_2cm": 0, "close_events_lifting_object": 0, "close_xy_cm_median": null, "stall_seconds_median": 48.5, "track_err_l2_median": 0.0008845987344172843}
+  ep00 fail end=3599 box=0 g:- b:- r:- stall=50.1s trk=0.001 | never_lifted_any | closes:
+  ep01 fail end=3599 box=0 g:- b:- r:- stall=49.9s trk=0.001 | never_lifted_any | closes:
+  ep02 fail end=3599 box=0 g:- b:- r:- stall=48.2s trk=0.001 | never_lifted_any | closes:
+  ep03 fail end=3599 box=0 g:- b:- r:- stall=47.8s trk=0.001 | never_lifted_any | closes:
+  ep04 fail end=3599 box=0 g:- b:- r:- stall=50.5s trk=0.001 | never_lifted_any | closes:
+  ep05 fail end=3599 box=0 g:- b:- r:- stall=49.3s trk=0.001 | never_lifted_any | closes:
+  ep06 fail end=3599 box=0 g:- b:- r:- stall=48.2s trk=0.001 | never_lifted_any | closes:
+  ep07 fail end=3599 box=0 g:- b:- r:- stall=48.8s trk=0.001 | never_lifted_any | closes:
+  ep08 fail end=3599 box=0 g:- b:- r:- stall=48.5s trk=0.001 | never_lifted_any | closes:
+  ep09 fail end=3599 box=0 g:- b:- r:- stall=48.8s trk=0.001 | never_lifted_any | closes:
+  ep10 fail end=3599 box=0 g:- b:- r:- stall=47.2s trk=0.001 | never_lifted_any | closes:
+  ep11 fail end=3599 box=0 g:- b:- r:- stall=50.7s trk=0.001 | never_lifted_any | closes:
+  ep12 fail end=3599 box=0 g:- b:- r:- stall=51.2s trk=0.001 | never_lifted_any | closes:
+  ep13 fail end=3599 box=0 g:- b:- r:- stall=49.2s trk=0.001 | never_lifted_any | closes:
+  ep14 fail end=3599 box=0 g:- b:- r:- stall=48.4s trk=0.001 | never_lifted_any | closes:
+  ep15 fail end=3599 box=0 g:- b:- r:- stall=48.1s trk=0.001 | never_lifted_any | closes:
+  ep16 fail end=3599 box=0 g:- b:- r:- stall=48.5s trk=0.001 | never_lifted_any | closes:
+  ep17 fail end=3599 box=0 g:- b:- r:- stall=48.4s trk=0.001 | never_lifted_any | closes:
+  ep18 fail end=3599 box=0 g:- b:- r:- stall=48.9s trk=0.001 | never_lifted_any | closes:
+  ep19 fail end=3599 box=0 g:- b:- r:- stall=50.5s trk=0.001 | never_lifted_any | closes:
+  ep20 fail end=3599 box=0 g:- b:- r:- stall=48.1s trk=0.001 | never_lifted_any | closes:
+  ep21 fail end=3599 box=0 g:- b:- r:- stall=48.6s trk=0.001 | never_lifted_any | closes:
+  ep22 fail end=3599 box=0 g:- b:- r:- stall=30.4s trk=0.002 | never_lifted_any | closes:
+  ep23 fail end=3599 box=0 g:- b:- r:- stall=48.1s trk=0.001 | never_lifted_any | closes:
+  ep24 fail end=3599 box=0 g:- b:- r:- stall=48.4s trk=0.001 | never_lifted_any | closes:
+  ep25 fail end=3599 box=0 g:- b:- r:- stall=47.9s trk=0.001 | never_lifted_any | closes:
+  ep26 fail end=3599 box=0 g:- b:- r:- stall=48.1s trk=0.001 | never_lifted_any | closes:
+  ep27 fail end=3599 box=0 g:- b:- r:- stall=48.6s trk=0.001 | never_lifted_any | closes:
+  ep28 fail end=3599 box=0 g:- b:- r:- stall=50.6s trk=0.001 | never_lifted_any | closes:
+  ep29 fail end=3599 box=0 g:- b:- r:- stall=48.7s trk=0.001 | never_lifted_any | closes:
+  ep30 fail end=3599 box=0 g:- b:- r:- stall=48.5s trk=0.001 | never_lifted_any | closes:
+  ep31 fail end=3599 box=0 g:- b:- r:- stall=46.5s trk=0.001 | never_lifted_any | closes:
+  ep32 fail end=3599 box=0 g:- b:- r:- stall=49.6s trk=0.001 | never_lifted_any | closes:
+  ep33 fail end=3599 box=0 g:- b:- r:- stall=49.9s trk=0.001 | never_lifted_any | closes:
+  ep34 fail end=3599 box=0 g:- b:- r:- stall=48.5s trk=0.001 | never_lifted_any | closes:
+  ep35 fail end=3599 box=0 g:- b:- r:- stall=48.4s trk=0.001 | never_lifted_any | closes:
+  ep36 fail end=3599 box=0 g:- b:- r:- stall=49.0s trk=0.001 | never_lifted_any | closes:
+  ep37 fail end=3599 box=0 g:- b:- r:- stall=49.8s trk=0.001 | never_lifted_any | closes:
+  ep38 fail end=3599 box=0 g:- b:- r:- stall=47.8s trk=0.001 | never_lifted_any | closes:
+  ep39 fail end=3599 box=0 g:- b:- r:- stall=50.5s trk=0.001 | never_lifted_any | closes:
+  ep40 fail end=3599 box=0 g:- b:- r:- stall=50.4s trk=0.001 | never_lifted_any | closes:
+  ep41 fail end=3599 box=0 g:- b:- r:- stall=49.8s trk=0.001 | never_lifted_any | closes:
+  ep42 fail end=3599 box=0 g:- b:- r:- stall=49.5s trk=0.001 | never_lifted_any | closes:
+  ep43 fail end=3599 box=0 g:- b:- r:- stall=48.2s trk=0.001 | never_lifted_any | closes:
+  ep44 fail end=3599 box=0 g:- b:- r:- stall=48.5s trk=0.001 | never_lifted_any | closes:
+  ep45 fail end=3599 box=0 g:- b:- r:- stall=48.1s trk=0.001 | never_lifted_any | closes:
+  ep46 fail end=3599 box=0 g:- b:- r:- stall=47.4s trk=0.001 | never_lifted_any | closes:
+  ep47 fail end=3599 box=0 g:- b:- r:- stall=48.0s trk=0.001 | never_lifted_any | closes:
+  ep48 fail end=3599 box=0 g:- b:- r:- stall=48.2s trk=0.001 | never_lifted_any | closes:
+  ep49 fail end=3599 box=0 g:- b:- r:- stall=43.2s trk=0.001 | never_lifted_any | closes:

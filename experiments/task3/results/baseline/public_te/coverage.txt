@@ -1,0 +1,80 @@
+Store   : /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1
+Spec    : object_pose
+Rollout : episodes  (eval\toy_blocks_collection_eval.py, seed 2417)
+Runs    : 50 finished, 0 succeeded
+
+[blue_block] your area x=3.300..3.450 y=0.750..0.850, cell 0.05 x 0.05, 3x2 cells, >= 3 episodes each
+  covered: 2/4 sampled cells, 8/50 runs (16%)
+  success: 0/8 covered vs 0/42 not covered
+
+[green_block] your area x=3.200..3.500 y=0.780..1.000, cell 0.05 x 0.055, 6x4 cells, >= 3 episodes each
+  covered: 0/4 sampled cells, 0/50 runs (0%)
+  success: 0/0 covered vs 0/50 not covered
+
+[red_block] your area x=3.350..3.550 y=0.670..0.970, cell 0.05 x 0.05, 4x6 cells, >= 3 episodes each
+  covered: 0/4 sampled cells, 0/50 runs (0%)
+  success: 0/0 covered vs 0/50 not covered
+
+In distribution (covered on every axis: object_pose): 0/50 runs (0%)
+  success 0/0 in distribution vs 0/50 outside
+
+Record more episodes here (30 more at least; cells with failed rollout runs first):
+  blue_block cell (i=0, j=1) x=[3.300, 3.350] y=[0.800, 0.850] centre (3.325, 0.825): has 0, needs 3 more; 36 rollout run(s) started here, 36 failed
+  red_block cell (i=0, j=0) x=[3.350, 3.400] y=[0.670, 0.720] centre (3.375, 0.695): has 0, needs 3 more; 24 rollout run(s) started here, 24 failed
+  green_block cell (i=5, j=0) x=[3.450, 3.500] y=[0.780, 0.835] centre (3.475, 0.807): has 0, needs 3 more; 20 rollout run(s) started here, 20 failed
+  green_block cell (i=4, j=0) x=[3.400, 3.450] y=[0.780, 0.835] centre (3.425, 0.807): has 0, needs 3 more; 16 rollout run(s) started here, 16 failed
+  red_block cell (i=0, j=1) x=[3.350, 3.400] y=[0.720, 0.770] centre (3.375, 0.745): has 0, needs 3 more; 15 rollout run(s) started here, 15 failed
+  green_block cell (i=5, j=1) x=[3.450, 3.500] y=[0.835, 0.890] centre (3.475, 0.863): has 0, needs 3 more; 8 rollout run(s) started here, 8 failed
+  red_block cell (i=1, j=0) x=[3.400, 3.450] y=[0.670, 0.720] centre (3.425, 0.695): has 0, needs 3 more; 7 rollout run(s) started here, 7 failed
+  blue_block cell (i=0, j=0) x=[3.300, 3.350] y=[0.750, 0.800] centre (3.325, 0.775): has 0, needs 3 more; 6 rollout run(s) started here, 6 failed
+  green_block cell (i=4, j=1) x=[3.400, 3.450] y=[0.835, 0.890] centre (3.425, 0.863): has 0, needs 3 more; 6 rollout run(s) started here, 6 failed
+  red_block cell (i=1, j=1) x=[3.400, 3.450] y=[0.720, 0.770] centre (3.425, 0.745): has 0, needs 3 more; 4 rollout run(s) started here, 4 failed
+
+WARNING   'blue_block': 2 of 4 sampled cell(s) are not covered by the dataset (42 run(s), 42 failed)  [blue_block/cell/(0, 0), blue_block/cell/(0, 1)]
+WARNING   'green_block': 4 of 4 sampled cell(s) are not covered by the dataset (50 run(s), 50 failed)  [green_block/cell/(4, 0), green_block/cell/(5, 0), green_block/cell/(4, 1) (+1 more)]
+WARNING   'red_block': 4 of 4 sampled cell(s) are not covered by the dataset (50 run(s), 50 failed)  [red_block/cell/(0, 0), red_block/cell/(1, 0), red_block/cell/(0, 1) (+1 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1
+Spec    : image_augmentation
+Rollout : episodes  (eval\toy_blocks_collection_eval.py, seed 2417)
+Runs    : 50 finished, 0 succeeded
+
+[rect_light] intensity=2500..8000  temperature=3000..6500 K, 3x3 cells, >= 3 episodes each
+  covered: 16/50 runs (32%)
+  success: 0/16 covered vs 0/34 not covered
+
+In distribution (covered on every axis: image_augmentation): 16/50 runs (32%)
+  success 0/16 in distribution vs 0/34 outside
+
+Lighting: where to record more episodes:
+  rect_light: record more episodes with intensity 4333.33..6166.67 and 3000..4166.67 K (has 0, needs 3; 7 run(s), 7 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 4166.67..5333.33 K (has 0, needs 3; 7 run(s), 7 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 5333.33..6500 K (has 0, needs 3; 6 run(s), 6 failed)
+  rect_light: record more episodes with intensity 2500..4333.33 and 3000..4166.67 K (has 0, needs 3; 5 run(s), 5 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 5333.33..6500 K (has 0, needs 3; 5 run(s), 5 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 4166.67..5333.33 K (has 0, needs 3; 3 run(s), 3 failed)
+  rect_light: record more episodes with intensity 6166.67..8000 and 3000..4166.67 K (has 0, needs 3; 1 run(s), 1 failed)
+
+WARNING   'rect_light': 34 run(s) started with lighting the dataset does not cover (34 failed)  [rect_light/cell/(0, 1), rect_light/cell/(2, 2), rect_light/cell/(0, 0) (+4 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : episodes
+Specs   : object_pose, image_augmentation
+
+In distribution on every axis (object_pose, image_augmentation): 0/50 runs (0%)
+  success 0/0 in distribution vs 0/50 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+Figures written to /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/ (4):
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__blue_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__green_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/object_pose__episodes__red_block.png
+  /mnt/d/IsaacSim/Task3/verification/task3_baseline100_v1/stores/task3_baseline100_v1/figures/compare/image_augmentation__episodes__rect_light.png
